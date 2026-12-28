@@ -773,10 +773,562 @@
   .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
   .still { scroll-behavior: auto; }
 
+  
+  /* === КНОПКА ПРОФИЛЯ В НАВИГАЦИИ === */
+  .auth-nav-btn {
+    border: 1.5px solid var(--pink);
+    background: #ff7db522;
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 50px;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .auth-nav-btn:hover { background: var(--pink); color: var(--ink); }
+  .auth-nav-btn.is-in {
+    background: var(--vio);
+    border-color: var(--vio);
+    color: var(--ink);
+  }
+  .auth-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mint);
+    border: 1.5px solid var(--ink);
+    display: inline-block;
+  }
+
+  /* === СТРАНИЦА 3: МОЯ ТРЕНИРОВКА (#workout) === */
+  .wk-hero {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--peach) 100%);
+    color: var(--ink);
+  }
+  .wk-hero .tag {
+    display: inline-block;
+    border: 2px solid var(--ink);
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: #ffffff70;
+  }
+  .auth-card {
+    max-width: 520px;
+    margin: 0 auto 18px;
+    background: var(--dark);
+    border: 2.5px solid #483244;
+    border-radius: 29px;
+    padding: clamp(22px, 4vw, 36px);
+  }
+  .auth-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--bg);
+    padding: 5px;
+    border-radius: 50px;
+    border: 1.5px solid #483244;
+    margin-bottom: 18px;
+  }
+  .auth-switch button {
+    padding: 10px 12px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .auth-switch button[aria-pressed="true"] {
+    background: var(--pink);
+    color: var(--ink);
+  }
+  .field-wrap { margin-bottom: 13px; }
+  .field-lbl {
+    display: block;
+    font: 700 11px/1.2 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .pw-box { position: relative; }
+  .wk-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid #593e54;
+    background: var(--bg);
+    color: var(--text);
+    font: 700 16px/1.25 Arial, sans-serif;
+  }
+  .wk-input:focus { border-color: var(--pink); outline: none; }
+  .pw-eye {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  .pw-eye:hover { color: var(--pink); transform: translateY(-50%); }
+  .auth-err {
+    min-height: 20px;
+    color: #ff9eb5;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin: 6px 0 10px;
+  }
+  .auth-submit {
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 50px;
+    background: var(--pink);
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 15px;
+    border: 2px solid var(--ink);
+  }
+  .auth-submit:hover { background: var(--blush); }
+  .auth-note {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* Профиль и панель управления */
+  .wk-profile-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    background: #ffffff95;
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    padding: 11px 14px;
+  }
+  .wk-profile-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .wk-nick-pill {
+    background: var(--ink);
+    color: var(--pink);
+    padding: 5px 11px;
+    border-radius: 50px;
+    font-size: 13px;
+  }
+  .wk-profile-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wk-mini-btn {
+    padding: 6px 11px;
+    border-radius: 50px;
+    border: 1.5px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .wk-mini-btn:hover { background: var(--gold); }
+  .wk-mini-btn.danger:hover { background: #ff9eb5; }
+
+  /* Выбор даты и недели */
+  .wk-controls {
+    background: var(--dark);
+    border: 2px solid #3f2b3b;
+  }
+  .wk-date-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .wk-date-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .wk-date-input {
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 2px solid #593e54;
+    background: var(--bg);
+    color: var(--text);
+    font: 800 15px/1.2 Arial, sans-serif;
+    color-scheme: dark;
+  }
+  .wk-week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .wk-day-dot {
+    padding: 8px 4px;
+    border-radius: 14px;
+    border: 1.5px solid #483244;
+    background: var(--dark2);
+    color: var(--text);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .wk-day-dot b { font-size: 15px; line-height: 1.1; }
+  .wk-day-dot i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
+    display: block;
+    margin-top: 2px;
+  }
+  .wk-day-dot.has-log i { background: var(--mint); }
+  .wk-day-dot.is-today { border-color: var(--gold); }
+  .wk-day-dot[aria-pressed="true"] {
+    background: var(--pink);
+    color: var(--ink);
+    border-color: var(--pink);
+  }
+  .wk-day-dot[aria-pressed="true"].has-log i { background: var(--ink); }
+
+  /* Рекомендательный блок */
+  .wk-algo-box {
+    margin-top: 14px;
+    background: var(--dark2);
+    border: 1.5px solid #593e54;
+    border-radius: 18px;
+    padding: 14px;
+  }
+  .wk-algo-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .wk-suggest-pill {
+    font: 700 11px/1.2 'Courier New', monospace;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 5px 10px;
+    border-radius: 50px;
+    text-transform: uppercase;
+  }
+  .wk-warn {
+    margin-top: 8px;
+    background: #ffb29628;
+    border: 1.5px solid var(--peach);
+    color: var(--peach);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .wk-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .wk-action-btn {
+    padding: 10px 15px;
+    border-radius: 50px;
+    font-size: 13.5px;
+    font-weight: 800;
+    border: 1.5px solid var(--ink);
+    background: var(--pink);
+    color: var(--ink);
+  }
+  .wk-action-btn.alt { background: var(--vio); }
+  .wk-action-btn.soft { background: var(--text); }
+  .wk-action-btn.mint { background: var(--mint); }
+  .wk-action-btn.dark {
+    background: var(--bg);
+    color: var(--text);
+    border-color: #593e54;
+  }
+
+  /* Прогресс активной тренировки */
+  .wk-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--vio);
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+  }
+  .wk-status-bar h2 { margin: 2px 0 0; font-size: clamp(24px, 3.2vw, 34px); }
+
+  /* Карточки активной тренировки */
+  .wk-card-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tier-badge {
+    font: 800 10px/1 'Courier New', monospace;
+    text-transform: uppercase;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1.5px solid var(--ink);
+    background: var(--pink);
+    color: var(--ink);
+  }
+  .tier-badge.acc { background: var(--vio); }
+  .tier-badge.fin { background: var(--gold); }
+  .reason-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #543e4f;
+    background: #f0e4ec;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .wk-card-tools {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .wk-icon-btn {
+    padding: 5px 9px;
+    border-radius: 50px;
+    border: 1.5px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .wk-icon-btn[aria-pressed="true"] {
+    background: var(--pink);
+  }
+  .wk-icon-btn.del:hover { background: #ff9eb5; }
+  .wk-log-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .wk-log-field { min-width: 0; }
+  .wk-log-field label {
+    display: block;
+    font: 700 9.5px/1.2 'Courier New', monospace;
+    text-transform: uppercase;
+    color: #543e4f;
+    margin-bottom: 3px;
+  }
+  .wk-log-field input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #cbb6c4;
+    background: #fff;
+    color: var(--ink);
+    font: 800 15px/1.2 Arial, sans-serif;
+  }
+  .wk-prev-hint {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #543e4f;
+    min-height: 14px;
+  }
+  .wk-card-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .wk-swap-btn {
+    padding: 12px 14px;
+    border-radius: 50px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .wk-swap-btn:hover { background: var(--vio); }
+  .wk-empty {
+    background: var(--dark);
+    border: 2px dashed #593e54;
+    border-radius: 24px;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .wk-finish-bar {
+    background: var(--dark);
+    border: 2px solid var(--mint);
+    border-radius: 24px;
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .wk-finish-msg {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mint);
+    min-height: 18px;
+  }
+
+  /* История тренировок */
+  .hist-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .hist-item {
+    background: var(--dark2);
+    border: 1.5px solid #483244;
+    border-radius: 18px;
+    padding: 13px 15px;
+  }
+  .hist-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+  }
+  .hist-meta { font-size: 12.5px; color: var(--gold); font-weight: 800; }
+  .hist-ex-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .hist-ex-chips span {
+    background: var(--bg);
+    border: 1px solid #483244;
+    border-radius: 50px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .hist-ex-chips span.is-done {
+    border-color: var(--mint);
+    color: var(--mint);
+  }
+  .hist-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+  /* Модальное окно выбора упражнений из каталога */
+  #pickerModal, #profileModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 16, 24, 0.92);
+    z-index: 125;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  #pickerModal.open, #profileModal.open { display: flex; }
+  .pk-panel {
+    width: min(860px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--dark);
+    color: var(--text);
+    border-radius: 26px;
+    border: 3px solid var(--pink);
+    padding: clamp(16px, 3vw, 24px);
+  }
+  .pk-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .pk-item {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    background: var(--dark2);
+    border: 1.5px solid #483244;
+    border-radius: 16px;
+    padding: 8px;
+    min-width: 0;
+  }
+  .pk-item.is-added { border-color: var(--mint); background: #9be7cf16; }
+  .pk-thumb {
+    width: 88px;
+    aspect-ratio: 480 / 300;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    border: 1.5px solid #efdce5;
+  }
+  .pk-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pk-info { min-width: 0; }
+  .pk-info b { display: block; font-size: 13.5px; line-height: 1.2; margin-bottom: 3px; overflow-wrap: break-word; }
+  .pk-info small { font-size: 10px; color: var(--muted); text-transform: none; letter-spacing: 0; font-family: Arial, sans-serif; }
+  .pk-add-btn {
+    padding: 8px 11px;
+    border-radius: 50px;
+    border: 1.5px solid var(--ink);
+    background: var(--pink);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .pk-item.is-added .pk-add-btn { background: var(--mint); }
+  .wk-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--mint);
+    border: 2px solid var(--mint);
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 800;
+    z-index: 140;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    max-width: 92vw;
+    text-align: center;
+  }
+  .wk-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
   /* === АДАПТИВ === */
   @media (max-width: 920px) {
     .plan-anchors { display: none; }
     .ex-grid, .warmup-grid, .grid, .cat-list, .cat-list.compact, .lb-steps { grid-template-columns: 1fr; }
+    .pk-list { grid-template-columns: minmax(0, 1fr); } .ex-grid { grid-template-columns: minmax(0, 1fr); } .ex-card { min-width: 0; }
     .hero svg { position: relative; display: block; width: 84%; max-width: 320px; margin: 18px auto -6px; transform: none; right: auto; top: auto; }
   }
   @media (max-width: 680px) {
@@ -785,7 +1337,8 @@
     .calc-grid, .calc-out { grid-template-columns: 1fr; }
     .day-prog { text-align: left; }
     .nav-center { order: 3; width: 100%; justify-content: center; }
-    .page-tab { font-size: 12.5px; padding: 7px 12px; }
+    .page-tab { font-size: 12px; padding: 7px 10px; }
+    .wk-week-strip { gap: 4px; } .wk-day-dot { padding: 6px 2px; font-size: 10.5px; } .wk-day-dot b { font-size: 13.5px; } .wk-card-actions { grid-template-columns: minmax(0, 1fr); } .wk-input, .wk-date-input, .wk-log-field input { font-size: 16px; } .pk-item { grid-template-columns: 68px minmax(0, 1fr) auto; gap: 8px; } .pk-thumb { width: 68px; } .pk-add-btn { padding: 7px 9px; font-size: 11.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -799,7 +1352,8 @@
   <a href="#plan" class="brand">Сила и форма</a>
   <div class="nav-center" role="tablist" aria-label="Страницы гида">
     <button type="button" class="page-tab" data-page="plan" aria-current="page">План 3 дня</button>
-    <button type="button" class="page-tab" data-page="catalog">Каталог по группам (81)</button>
+    <button type="button" class="page-tab" data-page="workout">Моя тренировка</button>
+    <button type="button" class="page-tab" data-page="catalog">Каталог (81)</button>
   </div>
   <div class="nav-right">
     <div class="plan-anchors" id="planAnchors">
@@ -808,6 +1362,7 @@
       <a href="#day1">Дни</a>
       <a href="#faq">Вопросы</a>
     </div>
+    <button type="button" id="authNavBtn" class="auth-nav-btn" data-go-page="workout">Войти</button>
     <button type="button" id="motion" aria-pressed="true">Ⅱ Анимация</button>
   </div>
 </nav>
@@ -969,6 +1524,108 @@
     <div id="catMount"></div>
   </div>
 
+  
+  <!-- ========================================== -->
+  <!-- СТРАНИЦА 3: МОЯ ТРЕНИРОВКА (#workout)      -->
+  <!-- ========================================== -->
+  <div id="page-workout" class="page">
+    <section class="hero wk-hero">
+      <div class="tag">Личный дневник · Умные рекомендации</div>
+      <h1>Моя тренировка</h1>
+      <p>Выбирай день тренировки и нужные упражнения, отмечай выполненное и записывай рабочие веса. Алгоритм держит базу и сам обновляет дополнительные упражнения по твоей истории.</p>
+      <div id="wkProfileBar"></div>
+    </section>
+
+    <!-- ЭКРАН ВХОДА / РЕГИСТРАЦИИ -->
+    <div id="wkAuthGate" style="display:none;">
+      <div class="auth-card">
+        <div class="auth-switch" role="tablist" aria-label="Регистрация или вход">
+          <button type="button" id="authTabReg" aria-pressed="true">Создать профиль</button>
+          <button type="button" id="authTabLogin" aria-pressed="false">Войти</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field-wrap">
+            <label class="field-lbl" for="authNick">Никнейм</label>
+            <input type="text" id="authNick" class="wk-input" placeholder="Например, alana" minlength="2" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          </div>
+          <div class="field-wrap">
+            <label class="field-lbl" for="authPass">Пароль</label>
+            <div class="pw-box">
+              <input type="password" id="authPass" class="wk-input" style="padding-right:48px;" placeholder="Минимум 4 символа" minlength="4" maxlength="64" autocomplete="new-password" required>
+              <button type="button" id="pwToggle" class="pw-eye" aria-label="Показать пароль">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="auth-err" id="authErr" role="alert"></div>
+          <button type="submit" id="authSubmitBtn" class="auth-submit">Создать профиль и начать</button>
+          <div class="auth-note">Хранится локально в браузере на этом устройстве — без почты и сервера. Пароль сохраняется только в виде хэша. Прогресс можно в любой момент выгрузить в файл и перенести.</div>
+        </form>
+      </div>
+    </div>
+
+    <!-- РАБОЧАЯ ОБЛАСТЬ ТРЕНИРОВКИ (ПОСЛЕ ВХОДА) -->
+    <div id="wkWorkspace" style="display:none;">
+      <section class="wk-controls wk-static">
+        <div class="wk-date-row">
+          <div class="wk-date-left">
+            <label class="field-lbl" for="wkDate" style="margin:0;">Дата</label>
+            <input type="date" id="wkDate" class="wk-date-input">
+            <button type="button" class="wk-action-btn dark" id="wkTodayBtn" style="padding:8px 12px;font-size:12.5px;">Сегодня</button>
+          </div>
+          <div class="tag sub-gold" id="wkSummaryStat"></div>
+        </div>
+        <div class="wk-week-strip" id="wkWeekStrip" aria-label="Дни недели"></div>
+
+        <div class="field-lbl" style="margin-top:6px;">Тип тренировки</div>
+        <div class="pills" id="wkDayPills"></div>
+
+        <div id="wkCustomMusclesWrap" style="display:none;margin-top:12px;">
+          <div class="field-lbl">Группы мышц для своего дня</div>
+          <div class="pills" id="wkCustomMuscles"></div>
+        </div>
+
+        <div class="wk-algo-box">
+          <div class="wk-algo-head">
+            <div style="font-weight:900;font-size:15px;">Умный подбор: база всегда + смена доп.</div>
+            <span class="wk-suggest-pill" id="wkNextSuggest">Рекомендуем</span>
+          </div>
+          <div style="font-size:13px;color:var(--muted);" id="wkAlgoDesc">Базовые сложные упражнения закрепляются, а изоляция и добивки ротируются по истории прошлых тренировок.</div>
+          <div id="wkRestWarn"></div>
+          <div class="field-lbl" style="margin-top:12px;">Формат инвентаря для подбора</div>
+          <div class="pills" id="wkFmtPills" style="margin-top:6px;"></div>
+          <div class="wk-btn-row">
+            <button type="button" class="wk-action-btn" id="wkRecommendBtn">Подобрать тренировку</button>
+            <button type="button" class="wk-action-btn alt" id="wkRotateAccBtn">Обновить доп. упражнения</button>
+            <button type="button" class="wk-action-btn soft" id="wkClassicBtn">План дня (как в гиде)</button>
+            <button type="button" class="wk-action-btn mint" id="wkAddExBtn">+ Из каталога</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="wkStatusBar" class="wk-status-bar"></div>
+      <div id="wkCardsMount"></div>
+
+      <div class="wk-finish-bar" id="wkFinishBar" style="display:none;">
+        <div>
+          <div style="font-weight:900;font-size:17px;">Зафиксировать тренировку в истории</div>
+          <div class="wk-finish-msg" id="wkFinishMsg">После сохранения алгоритм учтёт сделанные упражнения в следующий раз.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="wk-action-btn dark" id="wkClearDayBtn">Очистить день</button>
+          <button type="button" class="wk-action-btn mint" id="wkSaveWorkoutBtn">Сохранить тренировку</button>
+        </div>
+      </div>
+
+      <section class="dark wk-static" id="wkHistorySection">
+        <div class="tag sub-pink">Журнал тренировок</div>
+        <h2 style="font-size:clamp(26px,3.6vw,38px);margin-bottom:4px;">История</h2>
+        <div class="hint" id="wkHistHint">Последние сохранённые тренировки профиля.</div>
+        <div class="hist-list" id="wkHistList"></div>
+      </section>
+    </div>
+  </div>
+
   <details class="foot">
     <summary>О тренировочном гиде и безопасности</summary>
     <p style="margin-top:8px;">Указанные ориентиры весов и времени являются примерными для безопасного старта. Выбирай нагрузку с учётом самочувствия и особенностей тренажёров. Все видеопетли и фотографии встроены прямо в файл, отметки сохраняются локально в браузере — работает без интернета.</p>
@@ -998,6 +1655,50 @@
     </div>
   </div>
 </div>
+
+
+<!-- МОДАЛЬНОЕ ОКНО ВЫБОРА УПРАЖНЕНИЙ ИЗ КАТАЛОГА -->
+<div id="pickerModal" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+  <div class="pk-panel">
+    <div class="lb-head">
+      <div>
+        <div class="tag sub-pink">Каталог · 81 упражнение</div>
+        <h3 id="pkTitle" style="margin:4px 0 0;color:var(--text);">Добавить в тренировку</h3>
+      </div>
+      <button type="button" class="lb-close" id="pkClose" aria-label="Закрыть окно" style="background:var(--pink);color:var(--ink);">×</button>
+    </div>
+    <input type="search" id="pkSearch" class="cat-search" placeholder="Поиск упражнения (мост, тяга...)">
+    <div class="pills" id="pkCats"></div>
+    <div class="pills" id="pkFmts"></div>
+    <div class="pk-list" id="pkList"></div>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПРОФИЛЯ / ЭКСПОРТА -->
+<div id="profileModal" role="dialog" aria-modal="true" aria-labelledby="prTitle">
+  <div class="pk-panel" style="max-width:460px;">
+    <div class="lb-head">
+      <div>
+        <div class="tag sub-pink">Локальный профиль</div>
+        <h3 id="prTitle" style="margin:4px 0 0;color:var(--text);"></h3>
+      </div>
+      <button type="button" class="lb-close" id="prClose" aria-label="Закрыть окно" style="background:var(--pink);color:var(--ink);">×</button>
+    </div>
+    <p id="prStats" style="color:var(--muted);font-size:14px;margin-top:0;"></p>
+    <div class="wk-btn-row" style="flex-direction:column;align-items:stretch;">
+      <button type="button" class="wk-action-btn alt" id="prExportBtn">Скачать резервную копию (JSON)</button>
+      <label class="wk-action-btn soft" style="text-align:center;cursor:pointer;">
+        Загрузить копию (JSON)
+        <input type="file" id="prImportInput" accept="application/json,.json" hidden>
+      </label>
+      <button type="button" class="wk-action-btn dark" id="prSwitchBtn">Выйти / сменить профиль</button>
+      <button type="button" class="wk-action-btn dark" id="prDeleteBtn" style="border-color:#ff9eb5;color:#ff9eb5;">Удалить профиль с устройства</button>
+    </div>
+    <div id="prMsg" class="auth-note" style="color:var(--mint);"></div>
+  </div>
+</div>
+
+<div id="wkToast" class="wk-toast" role="status" aria-live="polite"></div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -1261,14 +1962,16 @@ const CATALOG = [
   }
 ];
 
-// === МАРШРУТИЗАЦИЯ 2 СТРАНИЦ (#plan / #catalog) ===
+// === МАРШРУТИЗАЦИЯ 3 СТРАНИЦ (#plan / #workout / #catalog) ===
 function showPage(name) {
-  const isCat = name === 'catalog';
-  $('page-plan').classList.toggle('active', !isCat);
-  $('page-catalog').classList.toggle('active', isCat);
-  $('planAnchors').style.display = isCat ? 'none' : '';
-  document.querySelectorAll('.page-tab').forEach(b => b.setAttribute('aria-current', b.dataset.page === name ? 'page' : 'false'));
-  if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+  const page = ['plan', 'workout', 'catalog'].includes(name) ? name : 'plan';
+  $('page-plan').classList.toggle('active', page === 'plan');
+  $('page-workout').classList.toggle('active', page === 'workout');
+  $('page-catalog').classList.toggle('active', page === 'catalog');
+  $('planAnchors').style.display = page === 'plan' ? '' : 'none';
+  document.querySelectorAll('.page-tab').forEach(b => b.setAttribute('aria-current', b.dataset.page === page ? 'page' : 'false'));
+  if (location.hash !== '#' + page) history.replaceState(null, '', '#' + page);
+  if (page === 'workout' && typeof renderWorkoutPage === 'function') renderWorkoutPage();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(syncMotionVideos, 80);
 }
@@ -1713,7 +2416,7 @@ if ('IntersectionObserver' in window) {
   const obs = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('seen'); obs.unobserve(en.target); }
   }), { threshold: .05 });
-  document.querySelectorAll('main section:not(.hero)').forEach(el => obs.observe(el));
+  document.querySelectorAll('main section:not(.hero):not(.wk-static)').forEach(el => obs.observe(el));
 }
 window.addEventListener('scroll', () => {
   const r = Math.min(1, Math.max(0, window.scrollY / Math.max(1, root.scrollHeight - window.innerHeight)));
@@ -1726,7 +2429,1203 @@ initCalc();
 observeVideos($('warmupGrid'));
 renderDays();
 renderCatalog();
+
+// === МЕТАДАННЫЕ УПРАЖНЕНИЙ: ТИП (БАЗА / ДОП / ФИНИШЕР) И СЛОТ РОТАЦИИ ===
+const EX_META = {
+  // Ягодицы (18)
+  glutes_0:  { tier: 'base', slot: 'glute_bridge', sets: '4×8–12', rest: '90–120 сек' },
+  glutes_1:  { tier: 'base', slot: 'glute_bridge' },
+  glutes_2:  { tier: 'accessory', slot: 'glute_bridge' },
+  glutes_3:  { tier: 'base', slot: 'glute_hinge' },
+  glutes_4:  { tier: 'base', slot: 'glute_hinge' },
+  glutes_5:  { tier: 'base', slot: 'glute_squat' },
+  glutes_6:  { tier: 'accessory', slot: 'glute_squat' },
+  glutes_7:  { tier: 'base', slot: 'glute_uni' },
+  glutes_8:  { tier: 'accessory', slot: 'glute_uni' },
+  glutes_9:  { tier: 'accessory', slot: 'glute_squat' },
+  glutes_10: { tier: 'accessory', slot: 'glute_iso_back' },
+  glutes_11: { tier: 'accessory', slot: 'glute_iso_back' },
+  glutes_12: { tier: 'accessory', slot: 'glute_iso_med' },
+  glutes_13: { tier: 'accessory', slot: 'glute_iso_med' },
+  glutes_14: { tier: 'accessory', slot: 'glute_iso_abduct' },
+  glutes_15: { tier: 'accessory', slot: 'glute_iso_abduct' },
+  glutes_16: { tier: 'accessory', slot: 'glute_uni' },
+  glutes_17: { tier: 'finisher', slot: 'glute_finisher' },
+  // Плечи (12)
+  shoulders_0:  { tier: 'base', slot: 'sh_press' },
+  shoulders_1:  { tier: 'accessory', slot: 'sh_press' },
+  shoulders_2:  { tier: 'base', slot: 'sh_press' },
+  shoulders_3:  { tier: 'base', slot: 'sh_press' },
+  shoulders_4:  { tier: 'accessory', slot: 'sh_lat' },
+  shoulders_5:  { tier: 'accessory', slot: 'sh_lat' },
+  shoulders_6:  { tier: 'accessory', slot: 'sh_rear' },
+  shoulders_7:  { tier: 'accessory', slot: 'sh_rear' },
+  shoulders_8:  { tier: 'accessory', slot: 'sh_rear' },
+  shoulders_9:  { tier: 'accessory', slot: 'sh_front' },
+  shoulders_10: { tier: 'accessory', slot: 'sh_front' },
+  shoulders_11: { tier: 'base', slot: 'sh_press' },
+  // Руки (14)
+  arms_0:  { tier: 'accessory', slot: 'arm_bicep' },
+  arms_1:  { tier: 'accessory', slot: 'arm_hammer' },
+  arms_2:  { tier: 'accessory', slot: 'arm_bicep' },
+  arms_3:  { tier: 'accessory', slot: 'arm_bicep' },
+  arms_4:  { tier: 'accessory', slot: 'arm_bicep' },
+  arms_5:  { tier: 'base', slot: 'arm_compound' },
+  arms_6:  { tier: 'accessory', slot: 'arm_tricep' },
+  arms_7:  { tier: 'accessory', slot: 'arm_tricep' },
+  arms_8:  { tier: 'accessory', slot: 'arm_tricep' },
+  arms_9:  { tier: 'accessory', slot: 'arm_tricep' },
+  arms_10: { tier: 'accessory', slot: 'arm_tricep' },
+  arms_11: { tier: 'base', slot: 'arm_compound' },
+  arms_12: { tier: 'accessory', slot: 'arm_tricep' },
+  arms_13: { tier: 'accessory', slot: 'arm_hammer' },
+  // Корпус (13)
+  core_0:  { tier: 'base', slot: 'core_stab' },
+  core_1:  { tier: 'accessory', slot: 'core_stab' },
+  core_2:  { tier: 'accessory', slot: 'core_stab' },
+  core_3:  { tier: 'accessory', slot: 'core_flex' },
+  core_4:  { tier: 'accessory', slot: 'core_flex' },
+  core_5:  { tier: 'accessory', slot: 'core_flex' },
+  core_6:  { tier: 'accessory', slot: 'core_flex' },
+  core_7:  { tier: 'accessory', slot: 'core_rot' },
+  core_8:  { tier: 'accessory', slot: 'core_rot' },
+  core_9:  { tier: 'accessory', slot: 'core_stab' },
+  core_10: { tier: 'accessory', slot: 'core_stab' },
+  core_11: { tier: 'finisher', slot: 'core_iso' },
+  core_12: { tier: 'accessory', slot: 'core_iso' },
+  // Спина (13)
+  back_0:  { tier: 'base', slot: 'back_vert' },
+  back_1:  { tier: 'base', slot: 'back_vert' },
+  back_2:  { tier: 'base', slot: 'back_horiz' },
+  back_3:  { tier: 'accessory', slot: 'back_horiz' },
+  back_4:  { tier: 'base', slot: 'back_horiz' },
+  back_5:  { tier: 'accessory', slot: 'back_horiz' },
+  back_6:  { tier: 'accessory', slot: 'back_iso' },
+  back_7:  { tier: 'base', slot: 'back_vert' },
+  back_8:  { tier: 'accessory', slot: 'back_horiz' },
+  back_9:  { tier: 'accessory', slot: 'back_iso' },
+  back_10: { tier: 'accessory', slot: 'back_iso' },
+  back_11: { tier: 'accessory', slot: 'back_iso' },
+  back_12: { tier: 'accessory', slot: 'back_iso' },
+  // Грудь (11)
+  chest_0:  { tier: 'base', slot: 'chest_press' },
+  chest_1:  { tier: 'base', slot: 'chest_press' },
+  chest_2:  { tier: 'base', slot: 'chest_press' },
+  chest_3:  { tier: 'base', slot: 'chest_press' },
+  chest_4:  { tier: 'accessory', slot: 'chest_fly' },
+  chest_5:  { tier: 'accessory', slot: 'chest_fly' },
+  chest_6:  { tier: 'accessory', slot: 'chest_fly' },
+  chest_7:  { tier: 'base', slot: 'chest_bw' },
+  chest_8:  { tier: 'accessory', slot: 'chest_bw' },
+  chest_9:  { tier: 'accessory', slot: 'chest_fly' },
+  chest_10: { tier: 'base', slot: 'chest_bw' }
+};
+
+// Плоский индекс всех 81 упражнений каталога
+const EX_INDEX = {};
+const EX_LIST = [];
+CATALOG.forEach(cat => {
+  cat.items.forEach(([name, fmt, reps, rest, tip], idx) => {
+    const key = `${cat.id}_${idx}`;
+    const meta = EX_META[key] || { tier: 'accessory', slot: `${cat.id}_misc` };
+    const rec = {
+      key,
+      catId: cat.id,
+      catTitle: cat.title,
+      name,
+      fmt,
+      sets: reps,
+      rest,
+      tip,
+      tier: meta.tier,
+      slot: meta.slot
+    };
+    EX_INDEX[key] = rec;
+    EX_LIST.push(rec);
+  });
+});
+
+// Шаблоны дней для конструктора и алгоритма рекомендаций
+const DAY_BLUEPRINTS = {
+  day1: {
+    id: 'day1',
+    title: 'День 1 · Ягодицы',
+    short: 'День 1 · Ягодицы',
+    isGlute: true,
+    fixedBase: ['glutes_0', 'glutes_4'],
+    baseSlots: ['glute_bridge', 'glute_hinge'],
+    accSlots: ['glute_squat', 'glute_iso_back', 'glute_iso_med', 'glute_iso_abduct'],
+    finisher: ['glutes_17'],
+    classic: ['glutes_0', 'glutes_4', 'glutes_9', 'glutes_11', 'glutes_12', 'glutes_14', 'glutes_17'],
+    desc: 'База (ягодичный мост + румынская тяга) всегда в программе. Дополнительные упражнения по 4 слотам меняются с учётом прошлых тренировок.'
+  },
+  day2: {
+    id: 'day2',
+    title: 'День 2 · Плечи и руки',
+    short: 'День 2 · Плечи/руки',
+    isGlute: false,
+    fixedBase: ['shoulders_0'],
+    baseSlots: ['sh_press'],
+    accSlots: ['sh_lat', 'sh_rear', 'arm_bicep', 'arm_tricep', 'arm_hammer'],
+    finisher: [],
+    classic: ['shoulders_0', 'shoulders_4', 'shoulders_7', 'arms_0', 'arms_6', 'arms_1'],
+    desc: 'База (жим на плечи) закреплена. Махи, задняя дельта, бицепс, трицепс и молотки ротируются от тренировки к тренировке.'
+  },
+  day3: {
+    id: 'day3',
+    title: 'День 3 · Ягодицы, ноги и кор',
+    short: 'День 3 · Ноги и кор',
+    isGlute: true,
+    fixedBase: ['glutes_5', 'glutes_7'],
+    baseSlots: ['glute_squat', 'glute_uni'],
+    accSlots: ['glute_iso_med', 'glute_iso_back', 'core_stab', 'core_flex'],
+    finisher: ['glutes_17'],
+    classic: ['glutes_5', 'glutes_7', 'glutes_13', 'glutes_10', 'core_0', 'core_3', 'glutes_17'],
+    desc: 'База (присед в Смите + болгарские выпады) всегда остаётся. Изоляция ягодиц и кор подбираются заново по истории.'
+  },
+  custom: {
+    id: 'custom',
+    title: 'Свой день · Микс',
+    short: 'Свой день',
+    isGlute: false,
+    fixedBase: [],
+    baseSlots: [],
+    accSlots: [],
+    finisher: [],
+    classic: [],
+    desc: 'Отметь нужные группы мышц — на каждую алгоритм возьмёт 1 базовое упражнение и 1–2 свежих дополнительных.'
+  }
+};
+
+const CUSTOM_CAT_SLOTS = {
+  glutes:    { base: ['glute_bridge', 'glute_hinge', 'glute_squat'], acc: ['glute_uni', 'glute_iso_med'], fin: 'glutes_17' },
+  shoulders: { base: ['sh_press'], acc: ['sh_lat', 'sh_rear'] },
+  arms:      { base: ['arm_compound'], acc: ['arm_bicep', 'arm_tricep'] },
+  core:      { base: ['core_stab'], acc: ['core_flex', 'core_rot'] },
+  back:      { base: ['back_vert'], acc: ['back_horiz', 'back_iso'] },
+  chest:     { base: ['chest_press'], acc: ['chest_fly'] }
+};
+
+// === ЛОКАЛЬНАЯ АВТОРИЗАЦИЯ (НИК + ПАРОЛЬ, PBKDF2-SHA256) ===
+const USERS_KEY = 'sila_forma_v4_users';
+const SESSION_KEY = 'sila_forma_v4_session';
+const PROFILE_PREFIX = 'sila_forma_v4_profile_';
+
+function normNick(n) {
+  return String(n || '').trim().toLowerCase();
+}
+function loadUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function saveUsers(u) {
+  try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch (e) {}
+}
+function getSessionNick() {
+  try { return localStorage.getItem(SESSION_KEY) || ''; } catch (e) { return ''; }
+}
+function setSessionNick(nick) {
+  try {
+    if (nick) localStorage.setItem(SESSION_KEY, nick);
+    else localStorage.removeItem(SESSION_KEY);
+  } catch (e) {}
+}
+function randomSaltHex() {
+  const arr = new Uint8Array(16);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+  else for (let i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
+  return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+}
+function bytesToHex(buf) {
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+}
+function hexToBytes(hex) {
+  const out = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+// Компактный SHA-256 фолбэк только на случай, если crypto.subtle недоступен
+function sha256Fallback(str) {
+  const utf8 = unescape(encodeURIComponent(str));
+  const len = utf8.length;
+  const words = [];
+  for (let i = 0; i < len; i++) words[i >> 2] |= (utf8.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);
+  words[len >> 2] |= 0x80 << (24 - (len % 4) * 8);
+  words[((len + 8) >> 6 << 4) + 15] = len * 8;
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const ror = (x, n) => (x >>> n) | (x << (32 - n));
+  const W = new Array(64);
+  for (let i = 0; i < words.length; i += 16) {
+    let [a,b,c,d,e,f,g,h] = H;
+    for (let t = 0; t < 64; t++) {
+      if (t < 16) W[t] = words[i + t] | 0;
+      else {
+        const s0 = ror(W[t-15],7) ^ ror(W[t-15],18) ^ (W[t-15] >>> 3);
+        const s1 = ror(W[t-2],17) ^ ror(W[t-2],19) ^ (W[t-2] >>> 10);
+        W[t] = (W[t-16] + s0 + W[t-7] + s1) | 0;
+      }
+      const S1 = ror(e,6) ^ ror(e,11) ^ ror(e,25);
+      const ch = (e & f) ^ ((~e) & g);
+      const t1 = (h + S1 + ch + K[t] + W[t]) | 0;
+      const S0 = ror(a,2) ^ ror(a,13) ^ ror(a,22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) | 0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H = [(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+async function hashPassword(password, saltHex, algoHint) {
+  const useSubtle = algoHint !== 'sha256-fb' && window.crypto && crypto.subtle && typeof crypto.subtle.importKey === 'function';
+  if (useSubtle) {
+    try {
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: hexToBytes(saltHex), iterations: 100000, hash: 'SHA-256' }, key, 256);
+      return { hash: bytesToHex(bits), algo: 'pbkdf2' };
+    } catch (e) {}
+  }
+  let acc = `${saltHex}:${password}`;
+  for (let i = 0; i < 400; i++) acc = sha256Fallback(`${saltHex}:${i}:${acc}`);
+  return { hash: acc, algo: 'sha256-fb' };
+}
+
+function emptyProfile() {
+  return {
+    sessions: {},      // dateStr -> { dayType, customCats, fmt, rotateSeed, items: [{ key, done, pinned, weight, reps, reason }] }
+    history: [],       // [{ id, date, dayType, title, savedAt, items: [{ key, done, weight, reps, pinned }] }]
+    lastWeights: {},   // exKey -> { weight, reps, date }
+    prefs: { fmt: 'all', customCats: ['glutes', 'back', 'core'] }
+  };
+}
+function loadProfile(norm) {
+  if (!norm) return emptyProfile();
+  try {
+    const raw = JSON.parse(localStorage.getItem(PROFILE_PREFIX + norm) || 'null');
+    if (raw && typeof raw === 'object') {
+      return {
+        sessions: raw.sessions && typeof raw.sessions === 'object' ? raw.sessions : {},
+        history: Array.isArray(raw.history) ? raw.history : [],
+        lastWeights: raw.lastWeights && typeof raw.lastWeights === 'object' ? raw.lastWeights : {},
+        prefs: Object.assign({ fmt: 'all', customCats: ['glutes', 'back', 'core'] }, raw.prefs || {})
+      };
+    }
+  } catch (e) {}
+  return emptyProfile();
+}
+function saveProfile() {
+  const norm = getSessionNick();
+  if (!norm || !activeProfile) return;
+  try { localStorage.setItem(PROFILE_PREFIX + norm, JSON.stringify(activeProfile)); } catch (e) {}
+}
+
+// === УТИЛИТЫ ДАТ ===
+function toDateStr(d) {
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+function todayStr() { return toDateStr(new Date()); }
+function parseDateStr(s) {
+  const [y, m, d] = (s || todayStr()).split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+function daysBetween(a, b) {
+  const da = parseDateStr(a), db = parseDateStr(b);
+  return Math.round((db - da) / 86400000);
+}
+function fmtDateRu(s) {
+  const d = parseDateStr(s);
+  return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', weekday: 'short' });
+}
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('wkToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+// === СОСТОЯНИЕ РАБОЧЕЙ СТРАНИЦЫ ===
+let authMode = 'register';
+let activeProfile = null;
+let wkDate = todayStr();
+let pkCat = 'all', pkFmt = 'all', pkQuery = '';
+
+function updateAuthNavUI() {
+  const norm = getSessionNick();
+  const users = loadUsers();
+  const btn = $('authNavBtn');
+  if (norm && users[norm]) {
+    btn.classList.add('is-in');
+    btn.innerHTML = `<span class="auth-dot"></span>@${escAttr(users[norm].display)}`;
+    btn.onclick = () => openProfileModal();
+  } else {
+    btn.classList.remove('is-in');
+    btn.textContent = 'Войти';
+    btn.onclick = () => showPage('workout');
+  }
+}
+
+// === АЛГОРИТМ УМНЫХ РЕКОМЕНДАЦИЙ ===
+function getLastDoneMap(profile, beforeDate) {
+  const map = {}; // exKey -> { date, count, lastAgoDays }
+  (profile.history || []).forEach(h => {
+    (h.items || []).forEach(it => {
+      if (!it.done) return;
+      if (!map[it.key]) map[it.key] = { date: h.date, count: 0 };
+      map[it.key].count += 1;
+      if (h.date > map[it.key].date) map[it.key].date = h.date;
+    });
+  });
+  Object.keys(map).forEach(k => {
+    map[k].lastAgoDays = Math.max(0, daysBetween(map[k].date, beforeDate || todayStr()));
+  });
+  return map;
+}
+
+function getSuggestedNextDay(profile, dateStr) {
+  const hist = [...(profile.history || [])].sort((a, b) => (b.date + (b.savedAt || '')).localeCompare(a.date + (a.savedAt || '')));
+  const last = hist[0];
+  let suggested = 'day1';
+  let reason = 'Начни цикл с Дня 1 · Ягодицы.';
+  let gluteWarning = '';
+  if (last) {
+    const gap = daysBetween(last.date, dateStr);
+    if (last.dayType === 'day1') { suggested = 'day2'; reason = 'В прошлый раз был День 1 (ягодицы) — логично переключиться на плечи и руки.'; }
+    else if (last.dayType === 'day2') { suggested = 'day3'; reason = 'После верха тела идёт День 3 (ягодицы, ноги и кор).'; }
+    else if (last.dayType === 'day3') { suggested = 'day1'; reason = 'Цикл из 3 дней завершён — следующий по очереди День 1.'; }
+    else { suggested = 'day1'; reason = 'После своего дня можно вернуться к базовому циклу с Дня 1.'; }
+    const lastGlute = hist.find(h => h.dayType === 'day1' || h.dayType === 'day3');
+    if (lastGlute) {
+      const gGap = daysBetween(lastGlute.date, dateStr);
+      if (gGap >= 0 && gGap <= 1) gluteWarning = `Последняя ягодичная тренировка была ${gGap === 0 ? 'сегодня' : 'вчера'} (${fmtDateRu(lastGlute.date)}). Между днями на ягодицы лучше оставлять 48 часов восстановления.`;
+    }
+  }
+  return { suggested, reason, gluteWarning };
+}
+
+function getRecentSameDayKeys(profile, dayType) {
+  const hist = [...(profile.history || [])]
+    .filter(h => h.dayType === dayType)
+    .sort((a, b) => (b.date + (b.savedAt || '')).localeCompare(a.date + (a.savedAt || '')));
+  const set = new Set();
+  if (hist[0]) (hist[0].items || []).forEach(it => set.add(it.key));
+  return set;
+}
+
+function pickCandidateFromSlot(slot, opts) {
+  const { fmt, used, lastMap, recentSet, seed, tierPrefer } = opts;
+  let pool = EX_LIST.filter(e => e.slot === slot && !used.has(e.key) && (fmt === 'all' || e.fmt === fmt));
+  if (!pool.length) pool = EX_LIST.filter(e => e.slot === slot && !used.has(e.key));
+  if (!pool.length) return null;
+
+  // Сортировка: свежие (не были в прошлый раз этого дня) -> реже/давнее делали -> предпочтительный tier
+  pool.sort((a, b) => {
+    const aRec = recentSet.has(a.key) ? 1 : 0;
+    const bRec = recentSet.has(b.key) ? 1 : 0;
+    if (aRec !== bRec) return aRec - bRec;
+    if (tierPrefer) {
+      const aT = a.tier === tierPrefer ? 0 : 1;
+      const bT = b.tier === tierPrefer ? 0 : 1;
+      if (aT !== bT) return aT - bT;
+    }
+    const aL = lastMap[a.key];
+    const bL = lastMap[b.key];
+    const aNever = aL ? 0 : 1;
+    const bNever = bL ? 0 : 1;
+    if (aNever !== bNever) return bNever - aNever;
+    if (aL && bL && aL.lastAgoDays !== bL.lastAgoDays) return bL.lastAgoDays - aL.lastAgoDays;
+    if (aL && bL && aL.count !== bL.count) return aL.count - bL.count;
+    return a.key.localeCompare(b.key);
+  });
+
+  // Сначала выбираем из упражнений, которых не было в прошлый раз этого дня
+  const freshPool = pool.filter(e => !recentSet.has(e.key));
+  const targetPool = freshPool.length ? freshPool : pool;
+  const idx = seed ? Math.abs(seed) % targetPool.length : 0;
+  const pick = targetPool[idx];
+  const info = lastMap[pick.key];
+  let reason = 'Новое · не было в истории';
+  if (pick.tier === 'finisher') reason = 'Финишер · добивка 5–10 мин';
+  else if (recentSet.has(pick.key) && pool.length === 1) reason = 'Единственное под выбранный формат';
+  else if (!info) reason = 'Свежий вариант · ещё не делала';
+  else if (info.lastAgoDays === 0) reason = 'Запасной вариант в слоте';
+  else reason = `Давно не было · ${info.lastAgoDays} дн.`;
+  return { key: pick.key, reason };
+}
+
+function generateRecommendedSession(dayType, dateStr, fmt, customCats, seed = 0, existingPinned = []) {
+  const bp = DAY_BLUEPRINTS[dayType] || DAY_BLUEPRINTS.day1;
+  const lastMap = getLastDoneMap(activeProfile, dateStr);
+  const recentSet = getRecentSameDayKeys(activeProfile, dayType);
+  const used = new Set();
+  const items = [];
+
+  const pushItem = (key, pinned, reason, prevMeta) => {
+    if (!EX_INDEX[key] || used.has(key)) return;
+    used.add(key);
+    items.push({
+      key,
+      done: Boolean(prevMeta && prevMeta.done),
+      pinned: Boolean(pinned),
+      weight: prevMeta ? (prevMeta.weight || '') : '',
+      reps: prevMeta ? (prevMeta.reps || '') : '',
+      reason
+    });
+  };
+
+  if (dayType !== 'custom') {
+    // 1. База всегда (если формат позволяет — фиксированная; иначе лучшая база из того же слота)
+    bp.fixedBase.forEach((baseKey, i) => {
+      const ex = EX_INDEX[baseKey];
+      const prevM = existingPinned.find(p => p.key === baseKey);
+      if (ex && (fmt === 'all' || ex.fmt === fmt)) {
+        pushItem(baseKey, true, 'Не меняется при ротации', prevM);
+      } else {
+        const alt = pickCandidateFromSlot(bp.baseSlots[i], { fmt, used, lastMap, recentSet: new Set(), seed: 0, tierPrefer: 'base' });
+        if (alt) pushItem(alt.key, true, `База (под формат «${fmt}»)`, existingPinned.find(p => p.key === alt.key));
+        else pushItem(baseKey, true, 'Не меняется при ротации', prevM);
+      }
+    });
+    // 2. Пользовательские закреплённые упражнения тоже не трогаем при ротации
+    existingPinned.forEach(p => {
+      if (!used.has(p.key)) pushItem(p.key, true, p.reason || 'Закреплено тобой', p);
+    });
+    // 3. Дополнительные упражнения — ротируем по слотам
+    bp.accSlots.forEach((slot, i) => {
+      const alreadySameSlot = items.some(it => EX_INDEX[it.key] && EX_INDEX[it.key].slot === slot);
+      if (alreadySameSlot) return;
+      const pick = pickCandidateFromSlot(slot, { fmt, used, lastMap, recentSet, seed: seed, tierPrefer: 'accessory' });
+      if (pick) pushItem(pick.key, false, pick.reason);
+    });
+    // 4. Финишер (если есть) — сохраняем отметку/вес, если он уже был в текущем дне
+    bp.finisher.forEach(fk => {
+      const fEx = EX_INDEX[fk];
+      const prevF = existingPinned.find(p => p.key === fk);
+      if (!used.has(fk) && (fmt === 'all' || fEx.fmt === fmt)) {
+        pushItem(fk, true, 'Финишер · добивка 5–10 мин', prevF);
+      }
+    });
+  } else {
+    const cats = (customCats && customCats.length ? customCats : ['glutes', 'back', 'core']).slice(0, 4);
+    existingPinned.forEach(p => pushItem(p.key, true, p.reason || 'Закреплено тобой', p));
+    cats.forEach((cid, ci) => {
+      const cfg = CUSTOM_CAT_SLOTS[cid];
+      if (!cfg) return;
+      // 1 базовое на группу
+      const bSlot = cfg.base[0];
+      const bPick = pickCandidateFromSlot(bSlot, { fmt, used, lastMap, recentSet: new Set(), seed: 0, tierPrefer: 'base' });
+      if (bPick) pushItem(bPick.key, true, `База · ${EX_INDEX[bPick.key].catTitle}`);
+      // 1 дополнительное (или 2 если выбрано 1–2 группы)
+      const accSlots = cats.length <= 2 ? cfg.acc : cfg.acc.slice(0, 1);
+      accSlots.forEach((as, ai) => {
+        const aPick = pickCandidateFromSlot(as, { fmt, used, lastMap, recentSet, seed: seed, tierPrefer: 'accessory' });
+        if (aPick) pushItem(aPick.key, false, aPick.reason);
+      });
+    });
+    if (cats.includes('glutes') && (fmt === 'all' || fmt === 'В зале')) {
+      const prevF = existingPinned.find(p => p.key === 'glutes_17');
+      pushItem('glutes_17', true, 'Финишер · добивка 5–10 мин', prevF);
+    }
+  }
+
+  return { dayType, customCats: [...(customCats || activeProfile.prefs.customCats)], fmt, rotateSeed: seed, items };
+}
+
+function getCurrentSession() {
+  if (!activeProfile) return null;
+  if (!activeProfile.sessions[wkDate]) {
+    const sug = getSuggestedNextDay(activeProfile, wkDate);
+    activeProfile.sessions[wkDate] = generateRecommendedSession(
+      sug.suggested,
+      wkDate,
+      activeProfile.prefs.fmt || 'all',
+      activeProfile.prefs.customCats || ['glutes', 'back', 'core'],
+      0,
+      []
+    );
+    saveProfile();
+  }
+  return activeProfile.sessions[wkDate];
+}
+
+// === РЕНДЕР СТРАНИЦЫ «МОЯ ТРЕНИРОВКА» ===
+function renderWorkoutPage() {
+  updateAuthNavUI();
+  const norm = getSessionNick();
+  const users = loadUsers();
+  const loggedIn = Boolean(norm && users[norm]);
+
+  if (!loggedIn) {
+    activeProfile = null;
+    $('wkProfileBar').innerHTML = '';
+    $('wkAuthGate').style.display = 'block';
+    $('wkWorkspace').style.display = 'none';
+    return;
+  }
+
+  if (!activeProfile) activeProfile = loadProfile(norm);
+  $('wkAuthGate').style.display = 'none';
+  $('wkWorkspace').style.display = 'block';
+
+  const display = users[norm].display;
+  const totalHist = activeProfile.history.length;
+  const sess = getCurrentSession();
+  const doneCnt = sess.items.filter(x => x.done).length;
+  const wkDates = new Set(activeProfile.history.map(h => h.date));
+  const last7 = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(); d.setDate(d.getDate() - i); return toDateStr(d);
+  }).filter(ds => wkDates.has(ds)).length;
+
+  $('wkProfileBar').innerHTML = `
+    <div class="wk-profile-bar">
+      <div class="wk-profile-info">
+        <span class="wk-nick-pill">@${escAttr(display)}</span>
+        <span>Тренировок: <b>${totalHist}</b></span>
+        <span>За 7 дней: <b>${last7}</b></span>
+      </div>
+      <div class="wk-profile-actions">
+        <button type="button" class="wk-mini-btn" id="wkOpenProfileBtn">Профиль / копия</button>
+        <button type="button" class="wk-mini-btn danger" id="wkLogoutBtn">Выйти</button>
+      </div>
+    </div>
+  `;
+  $('wkOpenProfileBtn').onclick = openProfileModal;
+  $('wkLogoutBtn').onclick = () => {
+    setSessionNick('');
+    activeProfile = null;
+    showToast('Вышли из профиля');
+    renderWorkoutPage();
+  };
+
+  // Дата и полоса недели
+  $('wkDate').value = wkDate;
+  $('wkSummaryStat').textContent = `${fmtDateRu(wkDate)} · ${doneCnt}/${sess.items.length}`;
+  renderWeekStrip(wkDates);
+
+  // Кнопки дней + рекомендация следующего дня
+  const sug = getSuggestedNextDay(activeProfile, wkDate);
+  const dp = $('wkDayPills'); dp.innerHTML = '';
+  Object.values(DAY_BLUEPRINTS).forEach(bp => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = bp.short + (bp.id === sug.suggested ? ' ★' : '');
+    b.setAttribute('aria-pressed', sess.dayType === bp.id);
+    b.onclick = () => {
+      const next = generateRecommendedSession(bp.id, wkDate, sess.fmt || activeProfile.prefs.fmt, sess.customCats || activeProfile.prefs.customCats, 0, []);
+      activeProfile.sessions[wkDate] = next;
+      saveProfile();
+      renderWorkoutPage();
+    };
+    dp.appendChild(b);
+  });
+
+  // Выбор групп мышц для «Свой день»
+  $('wkCustomMusclesWrap').style.display = sess.dayType === 'custom' ? 'block' : 'none';
+  if (sess.dayType === 'custom') {
+    const cm = $('wkCustomMuscles'); cm.innerHTML = '';
+    const activeCats = sess.customCats || ['glutes', 'back', 'core'];
+    CATALOG.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = c.title;
+      b.setAttribute('aria-pressed', activeCats.includes(c.id));
+      b.onclick = () => {
+        let nextCats = activeCats.includes(c.id) ? activeCats.filter(x => x !== c.id) : [...activeCats, c.id];
+        if (!nextCats.length) nextCats = [c.id];
+        activeProfile.prefs.customCats = nextCats;
+        activeProfile.sessions[wkDate] = generateRecommendedSession('custom', wkDate, sess.fmt, nextCats, 0, []);
+        saveProfile();
+        renderWorkoutPage();
+      };
+      cm.appendChild(b);
+    });
+  }
+
+  // Описание алгоритма и предупреждение об отдыхе
+  const curBp = DAY_BLUEPRINTS[sess.dayType] || DAY_BLUEPRINTS.day1;
+  $('wkNextSuggest').textContent = sug.suggested === sess.dayType ? '★ Лучший день сейчас' : `Рекомендуем: ${DAY_BLUEPRINTS[sug.suggested].short}`;
+  $('wkAlgoDesc').textContent = `${curBp.desc} ${sug.reason}`;
+  $('wkRestWarn').innerHTML = (curBp.isGlute && sug.gluteWarning) ? `<div class="wk-warn">${sug.gluteWarning}</div>` : '';
+
+  // Формат инвентаря
+  const fp = $('wkFmtPills'); fp.innerHTML = '';
+  [['all', 'Любой формат'], ['В зале', 'В зале'], ['Гантели / резинка', 'Гантели / резинка'], ['Без веса', 'Без веса']].forEach(([val, lbl]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = lbl;
+    b.setAttribute('aria-pressed', (sess.fmt || 'all') === val);
+    b.onclick = () => {
+      sess.fmt = val;
+      activeProfile.prefs.fmt = val;
+      saveProfile();
+      renderWorkoutPage();
+    };
+    fp.appendChild(b);
+  });
+
+  // Статус-бар тренировки
+  const pct = sess.items.length ? Math.round((doneCnt / sess.items.length) * 100) : 0;
+  $('wkStatusBar').innerHTML = `
+    <div>
+      <div class="tag">${curBp.title} · ${fmtDateRu(wkDate)}</div>
+      <h2>${doneCnt} / ${sess.items.length} выполнено (${pct}%)</h2>
+    </div>
+    <div style="min-width:190px;flex:1;max-width:260px;">
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div style="font-size:12px;font-weight:800;margin-top:5px;">База закреплена: ${sess.items.filter(x => x.pinned).length} · Доп.: ${sess.items.filter(x => !x.pinned).length}</div>
+    </div>
+  `;
+
+  renderWorkoutCards(sess);
+  $('wkFinishBar').style.display = sess.items.length ? 'flex' : 'none';
+  renderWorkoutHistory();
+}
+
+function renderWeekStrip(histDatesSet) {
+  const strip = $('wkWeekStrip'); strip.innerHTML = '';
+  const base = parseDateStr(wkDate);
+  const dow = (base.getDay() + 6) % 7; // Пн=0..Вс=6
+  const monday = new Date(base); monday.setDate(base.getDate() - dow);
+  const names = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+  const td = todayStr();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday); d.setDate(monday.getDate() + i);
+    const ds = toDateStr(d);
+    const hasSessDone = activeProfile.sessions[ds] && activeProfile.sessions[ds].items.some(x => x.done);
+    const hasLog = histDatesSet.has(ds) || hasSessDone;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `wk-day-dot${hasLog ? ' has-log' : ''}${ds === td ? ' is-today' : ''}`;
+    b.setAttribute('aria-pressed', ds === wkDate);
+    b.innerHTML = `<span>${names[i]}</span><b>${d.getDate()}</b><i></i>`;
+    b.onclick = () => { wkDate = ds; renderWorkoutPage(); };
+    strip.appendChild(b);
+  }
+}
+
+function renderWorkoutCards(sess) {
+  const mount = $('wkCardsMount'); mount.innerHTML = '';
+  if (!sess.items.length) {
+    mount.innerHTML = `<div class="wk-empty">На этот день пока нет упражнений. Нажми <b>«Подобрать тренировку»</b> или <b>«+ Из каталога»</b>.</div>`;
+    return;
+  }
+  const grid = document.createElement('div');
+  grid.className = 'ex-grid';
+  const lbItems = sess.items.map(it => {
+    const ex = EX_INDEX[it.key];
+    return { id: it.key, catTitle: ex.catTitle, fmt: ex.fmt, name: ex.name, sets: ex.sets, rest: ex.rest, tip: ex.tip, mediaKey: ex.key };
+  });
+
+  sess.items.forEach((it, idx) => {
+    const ex = EX_INDEX[it.key];
+    if (!ex) return;
+    const card = document.createElement('article');
+    card.className = `ex-card${ex.tier === 'finisher' ? ' is-finisher' : ''}${it.done ? ' is-done' : ''}`;
+
+    const top = document.createElement('div');
+    top.className = 'ex-top';
+    const badgeCls = it.pinned ? (ex.tier === 'finisher' ? 'fin' : '') : 'acc';
+    const badgeTxt = ex.tier === 'finisher' ? 'Финишер' : (it.pinned ? 'База · всегда' : 'Доп. · ротация');
+    top.innerHTML = `
+      <div class="wk-card-badges">
+        <span class="tier-badge ${badgeCls}">${badgeTxt}</span>
+        <span class="reason-tag">${escAttr(it.reason || ex.fmt)}</span>
+      </div>
+      <div class="wk-card-tools">
+        <button type="button" class="wk-icon-btn pin-btn" aria-pressed="${it.pinned}" title="Закрепить как основное (не менять при обновлении доп.)">${it.pinned ? 'Закреплено' : 'Закрепить'}</button>
+        <button type="button" class="wk-icon-btn del del-btn" aria-label="Убрать из тренировки">✕</button>
+      </div>
+    `;
+    top.querySelector('.pin-btn').onclick = () => {
+      it.pinned = !it.pinned;
+      it.reason = it.pinned ? 'Закреплено тобой' : 'Дополнительное';
+      saveProfile();
+      renderWorkoutPage();
+    };
+    top.querySelector('.del-btn').onclick = () => {
+      sess.items.splice(idx, 1);
+      saveProfile();
+      renderWorkoutPage();
+    };
+
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    stage.setAttribute('role', 'button');
+    stage.setAttribute('tabindex', '0');
+    stage.setAttribute('aria-label', `Увеличить: ${ex.name}`);
+    stage.innerHTML = `<button type="button" class="zoom-btn">⤢ Увеличить</button>${mediaMarkup(ex.key, ex.name)}`;
+    const openItem = ev => { ev.stopPropagation(); openLB(it.key, lbItems); };
+    stage.onclick = openItem;
+    stage.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openItem(ev); } };
+
+    const title = document.createElement('h3');
+    title.textContent = ex.name;
+
+    const meta = document.createElement('div');
+    meta.className = 'ex-meta';
+    meta.innerHTML = `
+      <div><small>Подходы</small><b>${ex.sets}</b></div>
+      <div><small>Отдых</small><b>${ex.rest}</b></div>
+      <div><small>Формат</small><b>${ex.fmt}</b></div>
+    `;
+
+    const prev = activeProfile.lastWeights[it.key];
+    const logWrap = document.createElement('div');
+    logWrap.innerHTML = `
+      <div class="wk-log-row">
+        <div class="wk-log-field">
+          <label for="w-${idx}">Вес, кг</label>
+          <input id="w-${idx}" type="text" inputmode="decimal" placeholder="${prev && prev.weight ? escAttr(prev.weight) : 'Свой вес'}" value="${escAttr(it.weight || '')}">
+        </div>
+        <div class="wk-log-field">
+          <label for="r-${idx}">Факт / повт.</label>
+          <input id="r-${idx}" type="text" placeholder="${escAttr(prev && prev.reps ? prev.reps : ex.sets)}" value="${escAttr(it.reps || '')}">
+        </div>
+      </div>
+      <div class="wk-prev-hint">${prev && (prev.weight || prev.reps) ? `В прошлый раз (${fmtDateRu(prev.date)}): ${[prev.weight ? prev.weight + ' кг' : '', prev.reps || ''].filter(Boolean).join(' · ')}` : ''}</div>
+    `;
+    const wIn = logWrap.querySelector(`#w-${idx}`);
+    const rIn = logWrap.querySelector(`#r-${idx}`);
+    wIn.oninput = () => { it.weight = wIn.value.trim(); saveProfile(); };
+    rIn.oninput = () => { it.reps = rIn.value.trim(); saveProfile(); };
+
+    const actions = document.createElement('div');
+    actions.className = 'wk-card-actions';
+    const doneBtn = document.createElement('button');
+    doneBtn.type = 'button';
+    doneBtn.className = 'done-btn';
+    doneBtn.setAttribute('aria-pressed', String(Boolean(it.done)));
+    doneBtn.textContent = it.done ? '✓ Выполнено' : 'Отметить выполненным';
+    doneBtn.onclick = () => {
+      it.done = !it.done;
+      if (it.done && (it.weight || it.reps)) {
+        activeProfile.lastWeights[it.key] = { weight: it.weight, reps: it.reps, date: wkDate };
+      }
+      saveProfile();
+      renderWorkoutPage();
+    };
+
+    const swapBtn = document.createElement('button');
+    swapBtn.type = 'button';
+    swapBtn.className = 'wk-swap-btn';
+    swapBtn.textContent = '⇄ Заменить';
+    swapBtn.onclick = () => {
+      const used = new Set(sess.items.map(x => x.key));
+      used.delete(it.key);
+      const tried = new Set([...(Array.isArray(it._tried) ? it._tried : []), it.key]);
+      let alt = pickCandidateFromSlot(ex.slot, {
+        fmt: sess.fmt || 'all',
+        used: new Set([...used, ...tried]),
+        lastMap: getLastDoneMap(activeProfile, wkDate),
+        recentSet: tried,
+        seed: 0,
+        tierPrefer: ex.tier
+      });
+      // Если все упражнения в слоте уже пересмотрели, начинаем круг заново (кроме текущего)
+      let resetCycle = false;
+      if (!alt) {
+        const slotFresh = EX_LIST.filter(e => e.slot === ex.slot && !used.has(e.key) && e.key !== it.key && (sess.fmt === 'all' || e.fmt === sess.fmt));
+        if (slotFresh.length) {
+          resetCycle = true;
+          alt = pickCandidateFromSlot(ex.slot, {
+            fmt: sess.fmt || 'all',
+            used,
+            lastMap: getLastDoneMap(activeProfile, wkDate),
+            recentSet: new Set([it.key]),
+            seed: 0,
+            tierPrefer: ex.tier
+          });
+        }
+      }
+      // Если в этом слоте нет другого, берём из той же категории мышц (тоже по кругу)
+      let nextKey = alt ? alt.key : null;
+      if (!nextKey) {
+        let fallbackPool = EX_LIST.filter(e => e.catId === ex.catId && !used.has(e.key) && !tried.has(e.key) && (sess.fmt === 'all' || e.fmt === sess.fmt));
+        if (!fallbackPool.length) {
+          resetCycle = true;
+          fallbackPool = EX_LIST.filter(e => e.catId === ex.catId && !used.has(e.key) && e.key !== it.key && (sess.fmt === 'all' || e.fmt === sess.fmt));
+        }
+        nextKey = fallbackPool[0] ? fallbackPool[0].key : null;
+      }
+      if (!nextKey) {
+        showToast('Нет других упражнений под этот формат');
+        return;
+      }
+      it._tried = resetCycle ? [it.key, nextKey] : [...tried, nextKey];
+      it.key = nextKey;
+      it.done = false;
+      it.weight = '';
+      it.reps = '';
+      it.reason = alt ? `Замена · ${alt.reason.toLowerCase()}` : 'Замена из той же группы';
+      saveProfile();
+      showToast(`Заменено на: ${EX_INDEX[nextKey].name}`);
+      renderWorkoutPage();
+    };
+
+    actions.append(doneBtn, swapBtn);
+    card.append(top, stage, title, meta, logWrap, actions);
+    grid.appendChild(card);
+  });
+
+  mount.appendChild(grid);
+  observeVideos(mount);
+  syncMotionVideos();
+}
+
+function renderWorkoutHistory() {
+  const list = $('wkHistList'); list.innerHTML = '';
+  const hist = [...(activeProfile.history || [])].sort((a, b) => (b.date + (b.savedAt || '')).localeCompare(a.date + (a.savedAt || '')));
+  if (!hist.length) {
+    $('wkHistHint').textContent = 'Пока нет сохранённых тренировок. Отметь упражнения и нажми «Сохранить тренировку».';
+    return;
+  }
+  $('wkHistHint').textContent = `Сохранено тренировок: ${hist.length}. Алгоритм использует их, чтобы обновлять дополнительные упражнения.`;
+  hist.slice(0, 14).forEach(h => {
+    const doneCnt = (h.items || []).filter(x => x.done).length;
+    const item = document.createElement('div');
+    item.className = 'hist-item';
+    item.innerHTML = `
+      <div class="hist-top">
+        <span>${escAttr(h.title || h.dayType)} · ${fmtDateRu(h.date)}</span>
+        <span class="hist-meta">${doneCnt} / ${(h.items || []).length} выполнено</span>
+      </div>
+      <div class="hist-ex-chips">
+        ${(h.items || []).map(x => {
+          const nm = EX_INDEX[x.key] ? EX_INDEX[x.key].name : x.key;
+          const wt = x.weight ? ` · ${x.weight} кг` : '';
+          return `<span class="${x.done ? 'is-done' : ''}">${x.done ? '✓ ' : ''}${escAttr(nm)}${escAttr(wt)}</span>`;
+        }).join('')}
+      </div>
+      <div class="hist-actions">
+        <button type="button" class="wk-action-btn dark repeat-btn" style="padding:6px 12px;font-size:12px;">Повторить на выбранную дату</button>
+        <button type="button" class="wk-action-btn dark del-hist-btn" style="padding:6px 12px;font-size:12px;border-color:#ff9eb5;color:#ff9eb5;">Удалить запись</button>
+      </div>
+    `;
+    item.querySelector('.repeat-btn').onclick = () => {
+      activeProfile.sessions[wkDate] = {
+        dayType: h.dayType || 'custom',
+        customCats: activeProfile.prefs.customCats || ['glutes', 'back', 'core'],
+        fmt: 'all',
+        rotateSeed: 0,
+        items: (h.items || []).map(x => ({ key: x.key, done: false, pinned: Boolean(x.pinned), weight: '', reps: '', reason: 'Повтор из истории' }))
+      };
+      saveProfile();
+      showToast('Тренировка скопирована на выбранную дату');
+      renderWorkoutPage();
+    };
+    item.querySelector('.del-hist-btn').onclick = () => {
+      activeProfile.history = activeProfile.history.filter(x => x.id !== h.id);
+      saveProfile();
+      showToast('Запись удалена');
+      renderWorkoutPage();
+    };
+    list.appendChild(item);
+  });
+}
+
+// === СОБЫТИЯ АВТОРИЗАЦИИ ===
+function setAuthMode(mode) {
+  authMode = mode;
+  $('authTabReg').setAttribute('aria-pressed', mode === 'register');
+  $('authTabLogin').setAttribute('aria-pressed', mode === 'login');
+  $('authPass').setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
+  $('authSubmitBtn').textContent = mode === 'register' ? 'Создать профиль и начать' : 'Войти в профиль';
+  $('authErr').textContent = '';
+}
+$('authTabReg').onclick = () => setAuthMode('register');
+$('authTabLogin').onclick = () => setAuthMode('login');
+$('pwToggle').onclick = () => {
+  const inp = $('authPass');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+};
+$('authForm').onsubmit = async ev => {
+  ev.preventDefault();
+  $('authErr').textContent = '';
+  const rawNick = $('authNick').value.trim();
+  const norm = normNick(rawNick);
+  const pass = $('authPass').value;
+  if (rawNick.length < 2) { $('authErr').textContent = 'Ник должен быть минимум из 2 символов.'; return; }
+  if (pass.length < 4) { $('authErr').textContent = 'Пароль должен быть минимум из 4 символов.'; return; }
+  const users = loadUsers();
+  $('authSubmitBtn').disabled = true;
+  try {
+    if (authMode === 'register') {
+      if (users[norm]) {
+        $('authErr').textContent = 'Такой ник уже занят на этом устройстве. Выбери вкладку «Войти».';
+        return;
+      }
+      const salt = randomSaltHex();
+      const { hash, algo } = await hashPassword(pass, salt);
+      users[norm] = { display: rawNick, salt, hash, algo, createdAt: new Date().toISOString() };
+      saveUsers(users);
+      setSessionNick(norm);
+      activeProfile = loadProfile(norm);
+      // Если есть старые отметки из общего плана и профиль пуст — аккуратно предложим? Просто держим чистый профиль
+      $('authPass').value = '';
+      showToast(`Привет, ${rawNick}! Профиль создан`);
+      renderWorkoutPage();
+    } else {
+      const u = users[norm];
+      if (!u) {
+        $('authErr').textContent = 'Профиль с таким ником не найден на этом устройстве.';
+        return;
+      }
+      const { hash } = await hashPassword(pass, u.salt, u.algo);
+      if (hash !== u.hash) {
+        $('authErr').textContent = 'Неверный пароль.';
+        return;
+      }
+      setSessionNick(norm);
+      activeProfile = loadProfile(norm);
+      $('authPass').value = '';
+      showToast(`С возвращением, ${u.display}!`);
+      renderWorkoutPage();
+    }
+  } finally {
+    $('authSubmitBtn').disabled = false;
+  }
+};
+
+// === КНОПКИ УПРАВЛЕНИЯ ТРЕНИРОВКОЙ ===
+$('wkDate').onchange = e => {
+  if (e.target.value) { wkDate = e.target.value; renderWorkoutPage(); }
+};
+$('wkTodayBtn').onclick = () => { wkDate = todayStr(); renderWorkoutPage(); };
+$('wkRecommendBtn').onclick = () => {
+  const sess = getCurrentSession();
+  activeProfile.sessions[wkDate] = generateRecommendedSession(sess.dayType, wkDate, sess.fmt || 'all', sess.customCats, 0, []);
+  saveProfile();
+  showToast('Подобрана свежая тренировка: база + новые доп.');
+  renderWorkoutPage();
+};
+$('wkRotateAccBtn').onclick = () => {
+  const sess = getCurrentSession();
+  const pinned = sess.items.filter(x => x.pinned);
+  const nextSeed = (sess.rotateSeed || 0) + 1;
+  activeProfile.sessions[wkDate] = generateRecommendedSession(sess.dayType, wkDate, sess.fmt || 'all', sess.customCats, nextSeed, pinned);
+  saveProfile();
+  showToast('База на месте, дополнительные обновлены');
+  renderWorkoutPage();
+};
+$('wkClassicBtn').onclick = () => {
+  const sess = getCurrentSession();
+  const bp = DAY_BLUEPRINTS[sess.dayType];
+  if (!bp || !bp.classic || !bp.classic.length) {
+    $('wkRecommendBtn').click();
+    return;
+  }
+  const fixedSet = new Set(bp.fixedBase);
+  sess.items = bp.classic.map(k => ({
+    key: k,
+    done: false,
+    pinned: fixedSet.has(k) || (EX_INDEX[k] && EX_INDEX[k].tier === 'finisher'),
+    weight: '',
+    reps: '',
+    reason: fixedSet.has(k) ? 'Не меняется при ротации' : 'План из гида'
+  }));
+  saveProfile();
+  showToast('Загружен классический план дня');
+  renderWorkoutPage();
+};
+let clearArmed = false, clearTimer = null;
+$('wkClearDayBtn').onclick = () => {
+  const sess = getCurrentSession();
+  if (!clearArmed) {
+    clearArmed = true;
+    $('wkClearDayBtn').textContent = 'Точно очистить?';
+    clearTimeout(clearTimer);
+    clearTimer = setTimeout(() => { clearArmed = false; $('wkClearDayBtn').textContent = 'Очистить день'; }, 3000);
+    return;
+  }
+  clearTimeout(clearTimer); clearArmed = false;
+  $('wkClearDayBtn').textContent = 'Очистить день';
+  sess.items = [];
+  saveProfile();
+  renderWorkoutPage();
+};
+$('wkSaveWorkoutBtn').onclick = () => {
+  const sess = getCurrentSession();
+  const doneItems = sess.items.filter(x => x.done);
+  if (!doneItems.length) {
+    showToast('Сначала отметь хотя бы одно выполненное упражнение');
+    return;
+  }
+  // Сохраняем последние рабочие веса для всех отмеченных упражнений
+  doneItems.forEach(it => {
+    if (it.weight || it.reps) {
+      activeProfile.lastWeights[it.key] = { weight: it.weight, reps: it.reps, date: wkDate };
+    }
+  });
+  const bp = DAY_BLUEPRINTS[sess.dayType] || DAY_BLUEPRINTS.custom;
+  const entry = {
+    id: `${wkDate}-${sess.dayType}-${Date.now()}`,
+    date: wkDate,
+    dayType: sess.dayType,
+    title: bp.title,
+    savedAt: new Date().toISOString(),
+    items: sess.items.map(x => ({ key: x.key, done: Boolean(x.done), weight: x.weight || '', reps: x.reps || '', pinned: Boolean(x.pinned) }))
+  };
+  // Заменяем запись за эту же дату и тип тренировки, если уже сохраняли
+  const existIdx = activeProfile.history.findIndex(h => h.date === wkDate && h.dayType === sess.dayType);
+  if (existIdx >= 0) activeProfile.history[existIdx] = entry;
+  else activeProfile.history.unshift(entry);
+  saveProfile();
+  $('wkFinishMsg').textContent = `Сохранено (${fmtDateRu(wkDate)}): ${doneItems.length}/${sess.items.length} упражнений. Следующий подбор учтёт их.`;
+  showToast('Тренировка сохранена в историю!');
+  renderWorkoutPage();
+};
+
+// === МОДАЛЬНОЕ ОКНО ВЫБОРА ИЗ КАТАЛОГА ===
+function openPicker() {
+  pkQuery = ''; $('pkSearch').value = '';
+  renderPicker();
+  $('pickerModal').classList.add('open');
+  $('pkSearch').focus();
+}
+function renderPicker() {
+  const sess = getCurrentSession();
+  if (!sess) return;
+  const inSet = new Set(sess.items.map(x => x.key));
+  const cWrap = $('pkCats'); cWrap.innerHTML = '';
+  [['all', 'Все'], ...CATALOG.map(c => [c.id, c.title])].forEach(([id, lbl]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = lbl; b.setAttribute('aria-pressed', pkCat === id);
+    b.onclick = () => { pkCat = id; renderPicker(); };
+    cWrap.appendChild(b);
+  });
+  const fWrap = $('pkFmts'); fWrap.innerHTML = '';
+  [['all', 'Любой формат'], ['В зале', 'В зале'], ['Гантели / резинка', 'Гантели / резинка'], ['Без веса', 'Без веса']].forEach(([id, lbl]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = lbl; b.setAttribute('aria-pressed', pkFmt === id);
+    b.onclick = () => { pkFmt = id; renderPicker(); };
+    fWrap.appendChild(b);
+  });
+  const q = pkQuery.trim().toLowerCase();
+  const list = $('pkList'); list.innerHTML = '';
+  EX_LIST.filter(e =>
+    (pkCat === 'all' || e.catId === pkCat) &&
+    (pkFmt === 'all' || e.fmt === pkFmt) &&
+    (!q || e.name.toLowerCase().includes(q) || e.tip.toLowerCase().includes(q))
+  ).forEach(e => {
+    const added = inSet.has(e.key);
+    const row = document.createElement('div');
+    row.className = `pk-item${added ? ' is-added' : ''}`;
+    row.innerHTML = `
+      <div class="pk-thumb"><img src="${POSTERS[e.key] || ''}" alt="${escAttr(e.name)}" loading="lazy"></div>
+      <div class="pk-info">
+        <b>${escAttr(e.name)}</b>
+        <small>${e.catTitle} · ${e.tier === 'base' ? 'База' : e.tier === 'finisher' ? 'Финишер' : 'Доп.'} · ${e.sets}</small>
+      </div>
+      <button type="button" class="pk-add-btn">${added ? 'Убрать' : '+ Добавить'}</button>
+    `;
+    row.querySelector('.pk-add-btn').onclick = () => {
+      if (added) {
+        sess.items = sess.items.filter(x => x.key !== e.key);
+      } else {
+        sess.items.push({ key: e.key, done: false, pinned: e.tier === 'base' || e.tier === 'finisher', weight: '', reps: '', reason: 'Добавлено вручную' });
+      }
+      saveProfile();
+      renderPicker();
+      renderWorkoutPage();
+    };
+    list.appendChild(row);
+  });
+}
+$('wkAddExBtn').onclick = openPicker;
+$('pkClose').onclick = () => $('pickerModal').classList.remove('open');
+$('pickerModal').onclick = e => { if (e.target === $('pickerModal')) $('pickerModal').classList.remove('open'); };
+$('pkSearch').oninput = e => { pkQuery = e.target.value; renderPicker(); };
+
+// === МОДАЛЬНОЕ ОКНО ПРОФИЛЯ / ЭКСПОРТ / ИМПОРТ ===
+function openProfileModal() {
+  const norm = getSessionNick();
+  const users = loadUsers();
+  if (!norm || !users[norm]) { showPage('workout'); return; }
+  if (!activeProfile) activeProfile = loadProfile(norm);
+  $('prTitle').textContent = `@${users[norm].display}`;
+  $('prStats').textContent = `Тренировок в истории: ${activeProfile.history.length} · Сохранённых весов: ${Object.keys(activeProfile.lastWeights).length}.`;
+  $('prMsg').textContent = '';
+  $('profileModal').classList.add('open');
+}
+$('prClose').onclick = () => $('profileModal').classList.remove('open');
+$('profileModal').onclick = e => { if (e.target === $('profileModal')) $('profileModal').classList.remove('open'); };
+$('prExportBtn').onclick = () => {
+  const norm = getSessionNick();
+  if (!norm || !activeProfile) return;
+  const payload = JSON.stringify({ app: 'for-girlfriend-v4', nick: norm, exportedAt: new Date().toISOString(), profile: activeProfile }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `workout-backup-${norm}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  $('prMsg').textContent = 'Файл резервной копии скачан.';
+};
+$('prImportInput').onchange = e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result));
+      const p = data.profile || data;
+      if (!p || typeof p !== 'object' || (!p.history && !p.sessions)) throw new Error('bad format');
+      activeProfile = {
+        sessions: p.sessions && typeof p.sessions === 'object' ? p.sessions : {},
+        history: Array.isArray(p.history) ? p.history : [],
+        lastWeights: p.lastWeights && typeof p.lastWeights === 'object' ? p.lastWeights : {},
+        prefs: Object.assign({ fmt: 'all', customCats: ['glutes', 'back', 'core'] }, p.prefs || {})
+      };
+      saveProfile();
+      $('prMsg').textContent = `Копия загружена (${activeProfile.history.length} тренировок).`;
+      renderWorkoutPage();
+    } catch (err) {
+      $('prMsg').textContent = 'Не удалось прочитать файл копии.';
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+$('prSwitchBtn').onclick = () => {
+  setSessionNick('');
+  activeProfile = null;
+  $('profileModal').classList.remove('open');
+  showPage('workout');
+  renderWorkoutPage();
+};
+let delProfArmed = false, delProfTimer = null;
+$('prDeleteBtn').onclick = () => {
+  if (!delProfArmed) {
+    delProfArmed = true;
+    $('prDeleteBtn').textContent = 'Нажмите ещё раз для удаления';
+    clearTimeout(delProfTimer);
+    delProfTimer = setTimeout(() => { delProfArmed = false; $('prDeleteBtn').textContent = 'Удалить профиль с устройства'; }, 3500);
+    return;
+  }
+  clearTimeout(delProfTimer); delProfArmed = false;
+  const norm = getSessionNick();
+  const users = loadUsers();
+  delete users[norm];
+  saveUsers(users);
+  try { localStorage.removeItem(PROFILE_PREFIX + norm); } catch (e) {}
+  setSessionNick('');
+  activeProfile = null;
+  $('prDeleteBtn').textContent = 'Удалить профиль с устройства';
+  $('profileModal').classList.remove('open');
+  showToast('Профиль удалён с устройства');
+  renderWorkoutPage();
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    $('pickerModal').classList.remove('open');
+    $('profileModal').classList.remove('open');
+  }
+});
+
+updateAuthNavUI();
 if (location.hash === '#catalog') showPage('catalog');
+else if (location.hash === '#workout') showPage('workout');
 </script>
 </body>
 </html>
