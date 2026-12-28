@@ -1817,7 +1817,7 @@
 <nav>
   <a href="#plan" class="brand">Сила и форма</a>
   <div class="nav-center" role="tablist" aria-label="Страницы гида">
-    <button type="button" class="page-tab" data-page="plan" aria-current="page">План 3 дня</button>
+    <button type="button" class="page-tab" data-page="plan" aria-current="page">План 4 дня</button>
     <button type="button" class="page-tab" data-page="workout">Тренировка</button>
     <button type="button" class="page-tab" data-page="profile">Профиль</button>
     <button type="button" class="page-tab" data-page="catalog">Каталог (81)</button>
@@ -1836,12 +1836,12 @@
 
 <main>
   <!-- ========================================== -->
-  <!-- СТРАНИЦА 1: ПЛАН НА 3 ДНЯ (#plan)          -->
+  <!-- СТРАНИЦА 1: ПЛАН НА 4 ДНЯ (#plan)          -->
   <!-- ========================================== -->
   <div id="page-plan" class="page active">
     <section class="hero">
-      <div class="tag">3 ДНЯ · БАЗА + ИЗОЛЯЦИЯ + ЛЕСТНИЦА</div>
-      <h1>Ягодицы, плечи,<br>руки и корпус</h1>
+      <div class="tag">4 ДНЯ · БАЗА + ИЗОЛЯЦИЯ + ЛЕСТНИЦА</div>
+      <h1>Ягодицы, плечи,<br>руки, спина и кор</h1>
       <p>Базовые тяжёлые движения в начале каждого дня, три угла кроссовера на разные зоны ягодиц, присед в закреплённой машине Смита, добивка на лестнице 5–10 минут и полный каталог на отдельной странице.</p>
       <div class="btn-row">
         <a class="btn" href="#warmup">Начать с разминки ↓</a>
@@ -1873,13 +1873,13 @@
 
     <div class="ticker-wrap" aria-hidden="true">
       <div class="ticker">
-        ЯГОДИЦЫ<i>✳</i>ПЛЕЧИ<i>✳</i>РУКИ<i>✳</i>КОРПУС<i>✳</i>ЛЕСТНИЦА 5–10 МИН<i>✳</i>1–2 ПОДВОДЯЩИХ ПОДХОДА<i>✳</i>ЧУВСТВУЙ МЫШЦУ<i>✳</i>
-        ЯГОДИЦЫ<i>✳</i>ПЛЕЧИ<i>✳</i>РУКИ<i>✳</i>КОРПУС<i>✳</i>ЛЕСТНИЦА 5–10 МИН<i>✳</i>1–2 ПОДВОДЯЩИХ ПОДХОДА<i>✳</i>ЧУВСТВУЙ МЫШЦУ<i>✳</i>
+        ЯГОДИЦЫ<i>✳</i>ПЛЕЧИ<i>✳</i>РУКИ<i>✳</i>СПИНА<i>✳</i>КОРПУС<i>✳</i>ЛЕСТНИЦА 5–10 МИН<i>✳</i>1–2 ПОДВОДЯЩИХ ПОДХОДА<i>✳</i>ЧУВСТВУЙ МЫШЦУ<i>✳</i>
+        ЯГОДИЦЫ<i>✳</i>ПЛЕЧИ<i>✳</i>РУКИ<i>✳</i>СПИНА<i>✳</i>КОРПУС<i>✳</i>ЛЕСТНИЦА 5–10 МИН<i>✳</i>1–2 ПОДВОДЯЩИХ ПОДХОДА<i>✳</i>ЧУВСТВУЙ МЫШЦУ<i>✳</i>
       </div>
     </div>
 
     <section class="dark" id="stats">
-      <div class="tag sub-pink">01 / Сводка плана на 3 дня</div>
+      <div class="tag sub-pink">01 / Сводка плана на 4 дня</div>
       <h2>Баланс и прогресс</h2>
       <div class="pills" id="statFilters"></div>
       <div class="metrics" id="statMetrics"></div>
@@ -1939,8 +1939,8 @@
       <div class="tag">Частые вопросы</div>
       <h2>Коротко о главном</h2>
       <details class="faq-item">
-        <summary>Как распределять 3 дня по неделе?</summary>
-        <p>Удобнее всего тренироваться через день: например, Пн (День 1 · Ягодицы), Ср (День 2 · Плечи и руки), Пт (День 3 · Ягодицы, ноги и кор). Между ягодичными днями обязательно оставляй 48–72 часа восстановления.</p>
+        <summary>Как распределять 4 дня по неделе?</summary>
+        <p>Удобнее всего чередовать верх и низ через день: например, Пн (День 1 · Ягодицы), Ср (День 2 · Плечи и руки), Пт (День 3 · Ягодицы, ноги и кор), Вс (День 4 · Спина). Между ягодичными днями обязательно оставляй 48–72 часа восстановления.</p>
       </details>
       <details class="faq-item">
         <summary>Как ловить целевую мышцу на 1–2 подводящих подходах?</summary>
@@ -1967,7 +1967,7 @@
   <!-- ========================================== -->
   <div id="page-catalog" class="page">
     <section class="cat-hero">
-      <button type="button" class="btn outline" data-go-page="plan" style="margin-bottom:16px;">← Вернуться к плану 3 дня</button>
+      <button type="button" class="btn outline" data-go-page="plan" style="margin-bottom:16px;">← Вернуться к плану 4 дня</button>
       <div class="tag">Страница 2 · 6 категорий · 81 упражнение</div>
       <h1>Каталог по группам</h1>
       <p>Самые эффективные упражнения с повторами и отдыхом без обязательной привязки к весу.</p>
@@ -2424,7 +2424,14 @@ const PLAN_MEDIA_KEY = {
   d3e4: 'glutes_10',
   d3e5: 'core_0',
   d3e6: 'core_3',
-  d3e7: 'glutes_17'
+  d3e7: 'glutes_17',
+  d4e1: 'back_0',
+  d4e2: 'back_2',
+  d4e3: 'back_3',
+  d4e4: 'back_6',
+  d4e5: 'back_9',
+  d4e6: 'back_12',
+  d4e7: 'shoulders_6'
 };
 
 function mediaMarkup(key, label, isLightbox = false) {
@@ -2488,7 +2495,7 @@ const WARMUP = [
   { t: 'Активация ягодиц с резинкой', p: '15 шагов', d: 'Фитнес-резинка выше колен, шаги в полуприседе.', mediaKey: 'w4' }
 ];
 
-// === ДАННЫЕ 3 ДНЕЙ (20 КАРТОЧЕК) ===
+// === ДАННЫЕ 4 ДНЕЙ (27 КАРТОЧЕК) ===
 const DAYS = [
   {
     id: 'day1', color: 'pink', title: 'День 1 · Ягодицы', tag: '04 / День 1 • 6 силовых + лестница',
@@ -2523,6 +2530,18 @@ const DAYS = [
       { id: 'd3e5', badge: 'Д3 · 05', level: 'Без веса', zone: 'Кор', name: 'Планка на предплечьях', sets: '3×40–60 сек', rest: '45–60 сек', gear: 'Коврик', weight: 'Дополнительный вес не нужен — сначала 1 короткий настроечный подход с фокусом на ощущении именно пресса и кора (без боли в пояснице и шее), затем рабочие подходы.', steps: ['Локти строго под плечами, ягодицы и пресс напряжены.', 'Тело образует прямую линию от головы до пяток.', 'Дыши ровно, не проваливай поясницу.'] },
       { id: 'd3e6', badge: 'Д3 · 06', level: 'Без веса', zone: 'Кор', name: 'Скручивания на коврике', sets: '3×15–20', rest: '45 сек', gear: 'Коврик', weight: 'Дополнительный вес не нужен — сначала 1 короткий настроечный подход с фокусом на ощущении именно пресса и кора (без боли в пояснице и шее), затем рабочие подходы.', steps: ['Поясница прижата к полу, колени согнуты.', 'Руки легко у висков — не тяни себя за шею.', 'Мягко отрывай лопатки на выдохе.'] },
       { id: 'd3e7', badge: 'ФИНИШЕР', level: 'Лестница', zone: 'Лестница', finisher: true, name: 'Лестница (добивка)', sets: '5–10 мин', rest: 'Финиш дня', gear: 'Степпер-лестница', weight: 'Без дополнительного веса · добивка в конце тренировки на 5–10 минут с постепенной прогрессией по времени: старт с 5 минут, каждую 1–2 недели добавляйте по 1–2 минуты до 10 минут. Идите ровно, опираясь на стопу целиком, и ловите работу ягодиц, не повисая всем весом на поручнях.', steps: ['Выбери умеренный темп на 5–10 минут в конце дня.', 'Контролируй полный шаг и ровное дыхание.', 'Плавно увеличивай длительность от недели к неделе.'] }
+    ]
+  },
+  {
+    id: 'day4', color: 'mint', title: 'День 4 · Спина', tag: '07 / День 4 • 7 упражнений на спину и осанку',
+    exercises: [
+      { id: 'd4e1', badge: 'Д4 · 01', level: 'База', zone: 'Спина', name: 'Тяга верхнего блока широким хватом', sets: '4×10–12', rest: '90 сек', gear: 'Вертикальный блок', weight: 'Сделай 2 лёгких подводящих подхода перед рабочим (~45% и ~70%). Поймай движение локтей вниз, чтобы работали широчайшие, а не бицепсы.', steps: ['Возьмись чуть шире плеч, грудь слегка раскрой и зафиксируй корпус.', 'Тяни рукоять к верхней части груди, опуская плечи вниз от ушей.', 'Плавно возвращай руки вверх без рывка и раскачки назад.'] },
+      { id: 'd4e2', badge: 'Д4 · 02', level: 'База', zone: 'Спина', name: 'Горизонтальная тяга блока к поясу', sets: '4×10–12', rest: '75–90 сек', gear: 'Тяга блока сидя', weight: 'Сделай 1–2 подводящих подхода перед рабочим, чтобы заранее почувствовать сведение лопаток без помощи поясницы.', steps: ['Спина ровная, колени мягко согнуты, плечи опущены.', 'Веди рукоять к нижней части живота и держи паузу 1 сек на пике.', 'На возврате слегка тяни плечи вперёд, не округляя поясницу.'] },
+      { id: 'd4e3', badge: 'Д4 · 03', level: 'Силовое', zone: 'Спина', name: 'Тяга гантели одной рукой в упоре', sets: '3×10–12 / руку', rest: '60–75 сек', gear: 'Гантель + скамья', weight: 'Начни с умеренной гантели и медленного опускания, чтобы прочувствовать сторону без скручивания корпуса.', steps: ['Упрись коленом и ладонью в скамью, спина параллельна полу.', 'Тяни локоть по дуге назад к тазу, а не строго вверх.', 'В верхней точке не разворачивай плечо и грудь в сторону.'] },
+      { id: 'd4e4', badge: 'Д4 · 04', level: 'Изоляция', zone: 'Спина', name: 'Пуловер в верхнем блоке прямыми руками', sets: '3×12–15', rest: '60 сек', gear: 'Кроссовер + рукоять', weight: 'Возьми вес, при котором плечи не поднимаются к ушам — здесь важно натяжение широчайших на всей амплитуде.', steps: ['Отойди на полшага–шаг, слегка наклони корпус вперёд, локти мягкие.', 'Опускай прямые руки к бёдрам за счёт работы спины.', 'Контролируемо возвращай руки вверх примерно до уровня лба.'] },
+      { id: 'd4e5', badge: 'Д4 · 05', level: 'Силовое', zone: 'Спина', name: 'Гиперэкстензия (ровная спина)', sets: '3×12–15', rest: '60 сек', gear: 'Римский стул 45°', weight: 'Первые подходы делай со своим весом. Когда 15 повторов пойдут легко и ровно, можно взять лёгкий блин к груди.', steps: ['Упор настроь чуть ниже тазовой кости, стопы плотно зафиксированы.', 'Опускайся и поднимайся с прямой спиной до одной линии тела.', 'Не переразгибайся в пояснице в верхней точке.'] },
+      { id: 'd4e6', badge: 'Д4 · 06', level: 'Добивка', zone: 'Спина', name: 'Разведения резинки перед грудью (Band Pull-Apart)', sets: '3×15–20', rest: '45 сек', gear: 'Эластичная резинка', weight: 'Выбери лёгкую или среднюю резинку, чтобы чисто свести лопатки на все 15–20 повторений без задирания плеч.', steps: ['Вытяни руки перед собой на уровне груди с лёгким натяжением.', 'Разводи руки в стороны, сводя лопатки вместе и удерживая плечи внизу.', 'Сделай короткую паузу на раскрытии и плавно вернись назад.'] },
+      { id: 'd4e7', badge: 'Д4 · 07', level: 'Изоляция', zone: 'Плечи', name: 'Тяга каната к лицу (Face Pull)', sets: '3×15–20', rest: '60 сек', gear: 'Кроссовер + канат', weight: 'Работай небольшим весом: это упражнение на осанку, заднюю дельту и стабильность плеча.', steps: ['Закрепи канат на уровне лица или чуть выше и сделай шаг назад.', 'Тяни концы каната к ушам/лбу, разводя кисти в стороны.', 'Локти держи выше или на уровне плеч, без наклона корпуса назад.'] }
     ]
   }
 ];
@@ -2665,7 +2684,7 @@ function saveDone() { try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMa
 // === СВОДКА И ДИАГРАММА ===
 let statFilter = 'all';
 function renderStats() {
-  const filters = [['all','Все 3 дня'],['0','День 1 · Ягодицы'],['1','День 2 · Плечи и руки'],['2','День 3 · Ягодицы и кор']];
+  const filters = [['all','Все 4 дня'],['0','День 1 · Ягодицы'],['1','День 2 · Плечи и руки'],['2','День 3 · Ягодицы и кор'],['3','День 4 · Спина']];
   $('statFilters').innerHTML = '';
   filters.forEach(([v, t]) => {
     const b = document.createElement('button');
@@ -2680,13 +2699,13 @@ function renderStats() {
   const doneCnt = list.filter(e => doneMap[e.id]).length;
 
   $('statMetrics').innerHTML = [
-    [list.length, statFilter === 'all' ? 'всего карточек (7+6+7)' : 'карточек в дне'],
+    [list.length, statFilter === 'all' ? 'всего карточек (7+6+7+7)' : 'карточек в дне'],
     [list.length - finishers, 'силовых упражнений'],
     [finishers, 'финишер-лестниц (5–10 мин)'],
     [`${doneCnt}/${list.length}`, 'отмечено выполненных']
   ].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
 
-  const zones = ['Ягодицы','Ноги','Плечи','Руки','Кор','Лестница'];
+  const zones = ['Ягодицы','Ноги','Плечи','Руки','Спина','Кор','Лестница'];
   const counts = zones.map(z => list.filter(e => e.zone === z).length);
   const max = Math.max(1, ...counts);
   const bars = $('statBars'); bars.innerHTML = '';
@@ -2722,7 +2741,9 @@ const CALC_PRESETS = [
   ['Отведение ноги в кроссовере', 10, '0', [5, 10, 15]],
   ['Жим гантелей сидя', 10, '0', [6, 10, 14]],
   ['Махи гантелями в стороны', 4, '0', [3, 4, 6]],
-  ['Бицепс / трицепс', 10, '0', [6, 10, 15]]
+  ['Бицепс / трицепс', 10, '0', [6, 10, 15]],
+  ['Тяга верхнего блока', 30, '0', [20, 30, 40]],
+  ['Горизонтальная тяга блока', 25, '0', [20, 25, 35]]
 ];
 
 // Форматирование веса в кг с запятой
@@ -2809,7 +2830,7 @@ function initCalc() {
   applyPreset();
 }
 
-// === РЕНДЕР 3 ДНЕЙ ТРЕНИРОВОК (20 КАРТОЧЕК) ===
+// === РЕНДЕР 4 ДНЕЙ ТРЕНИРОВОК (27 КАРТОЧЕК) ===
 function renderDays() {
   const mount = $('daysMount');
   mount.innerHTML = '';
@@ -3174,16 +3195,16 @@ const EX_META = {
   back_0:  { tier: 'base', slot: 'back_vert' },
   back_1:  { tier: 'base', slot: 'back_vert' },
   back_2:  { tier: 'base', slot: 'back_horiz' },
-  back_3:  { tier: 'accessory', slot: 'back_horiz' },
+  back_3:  { tier: 'accessory', slot: 'back_row_acc' },
   back_4:  { tier: 'base', slot: 'back_horiz' },
-  back_5:  { tier: 'accessory', slot: 'back_horiz' },
-  back_6:  { tier: 'accessory', slot: 'back_iso' },
+  back_5:  { tier: 'accessory', slot: 'back_row_acc' },
+  back_6:  { tier: 'accessory', slot: 'back_lat_iso' },
   back_7:  { tier: 'base', slot: 'back_vert' },
-  back_8:  { tier: 'accessory', slot: 'back_horiz' },
-  back_9:  { tier: 'accessory', slot: 'back_iso' },
-  back_10: { tier: 'accessory', slot: 'back_iso' },
-  back_11: { tier: 'accessory', slot: 'back_iso' },
-  back_12: { tier: 'accessory', slot: 'back_iso' },
+  back_8:  { tier: 'accessory', slot: 'back_row_acc' },
+  back_9:  { tier: 'accessory', slot: 'back_erector' },
+  back_10: { tier: 'accessory', slot: 'back_posture' },
+  back_11: { tier: 'accessory', slot: 'back_erector' },
+  back_12: { tier: 'accessory', slot: 'back_posture' },
   // Грудь (11)
   chest_0:  { tier: 'base', slot: 'chest_press' },
   chest_1:  { tier: 'base', slot: 'chest_press' },
@@ -3260,6 +3281,18 @@ const DAY_BLUEPRINTS = {
     classic: ['glutes_5', 'glutes_7', 'glutes_13', 'glutes_10', 'core_0', 'core_3', 'glutes_17'],
     desc: 'База (присед в Смите + болгарские выпады) всегда остаётся. Изоляция ягодиц и кор подбираются заново по истории.'
   },
+  day4: {
+    id: 'day4',
+    title: 'День 4 · Спина',
+    short: 'День 4 · Спина',
+    isGlute: false,
+    fixedBase: ['back_0', 'back_2'],
+    baseSlots: ['back_vert', 'back_horiz'],
+    accSlots: ['back_row_acc', 'back_lat_iso', 'back_erector', 'back_posture', 'sh_rear'],
+    finisher: [],
+    classic: ['back_0', 'back_2', 'back_3', 'back_6', 'back_9', 'back_12', 'shoulders_6'],
+    desc: 'База (тяга верхнего блока + горизонтальная тяга) всегда в плане. Дополнительные тяги, разгибатели спины и осанка ротируются по истории.'
+  },
   custom: {
     id: 'custom',
     title: 'Свой день · Микс',
@@ -3279,7 +3312,7 @@ const CUSTOM_CAT_SLOTS = {
   shoulders: { base: ['sh_press'], acc: ['sh_lat', 'sh_rear'] },
   arms:      { base: ['arm_compound'], acc: ['arm_bicep', 'arm_tricep'] },
   core:      { base: ['core_stab'], acc: ['core_flex', 'core_rot'] },
-  back:      { base: ['back_vert'], acc: ['back_horiz', 'back_iso'] },
+  back:      { base: ['back_vert'], acc: ['back_row_acc', 'back_erector'] },
   chest:     { base: ['chest_press'], acc: ['chest_fly'] }
 };
 
@@ -3502,7 +3535,8 @@ function getSuggestedNextDay(profile, dateStr) {
     const gap = daysBetween(last.date, dateStr);
     if (last.dayType === 'day1') { suggested = 'day2'; reason = 'В прошлый раз был День 1 (ягодицы) — логично переключиться на плечи и руки.'; }
     else if (last.dayType === 'day2') { suggested = 'day3'; reason = 'После верха тела идёт День 3 (ягодицы, ноги и кор).'; }
-    else if (last.dayType === 'day3') { suggested = 'day1'; reason = 'Цикл из 3 дней завершён — следующий по очереди День 1.'; }
+    else if (last.dayType === 'day3') { suggested = 'day4'; reason = 'После ног и кора логично переключиться на День 4 (спина и осанка).'; }
+    else if (last.dayType === 'day4') { suggested = 'day1'; reason = 'Цикл из 4 дней завершён — следующий по очереди День 1.'; }
     else { suggested = 'day1'; reason = 'После своего дня можно вернуться к базовому циклу с Дня 1.'; }
     const lastGlute = hist.find(h => h.dayType === 'day1' || h.dayType === 'day3');
     if (lastGlute) {
@@ -4353,6 +4387,7 @@ const DAY_COLORS = {
   day1: '#ff7db5',
   day2: '#c6b2ff',
   day3: '#ffb296',
+  day4: '#9be7cf',
   custom: '#ffe39c'
 };
 
@@ -4407,8 +4442,8 @@ function getMetricSeries(profile, metricKey, rangeDays = 0) {
 function getWorkoutStats(profile, refDateStr) {
   const td = refDateStr || todayStr();
   const hist = Array.isArray(profile && profile.history) ? profile.history : [];
-  const counts = { day1: 0, day2: 0, day3: 0, custom: 0 };
-  const lastDate = { day1: '', day2: '', day3: '', custom: '' };
+  const counts = { day1: 0, day2: 0, day3: 0, day4: 0, custom: 0 };
+  const lastDate = { day1: '', day2: '', day3: '', day4: '', custom: '' };
   let last7 = 0, last30 = 0, doneEx = 0;
 
   hist.forEach(h => {
@@ -4694,7 +4729,7 @@ function renderProfilePage() {
   $('pfBreakTotal').textContent = `${stats.total} всего`;
   $('pfWeekAvg').textContent = `средн. ${fmtVal(stats.avg8, 1)}/нед`;
 
-  const dayRows = ['day1', 'day2', 'day3', 'custom'].map(id => {
+  const dayRows = ['day1', 'day2', 'day3', 'day4', 'custom'].map(id => {
     const bp = DAY_BLUEPRINTS[id];
     const cnt = stats.counts[id] || 0;
     const pct = stats.total ? Math.round((cnt / stats.total) * 100) : 0;
