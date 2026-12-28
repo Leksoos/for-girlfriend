@@ -1324,8 +1324,461 @@
   }
   .wk-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  
+  /* === СТРАНИЦА 4: ПРОФИЛЬ (#profile) === */
+  .pr-hero {
+    background: linear-gradient(135deg, var(--vio) 0%, var(--pink) 100%);
+    color: var(--ink);
+  }
+  .pr-hero .tag {
+    display: inline-block;
+    border: 2px solid var(--ink);
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: #ffffff75;
+  }
+  .pr-section {
+    background: var(--dark);
+    border: 2px solid #3f2b3b;
+  }
+  .pr-sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .pr-sec-head h2 {
+    margin: 4px 0 0;
+    font-size: clamp(24px, 3.2vw, 34px);
+    letter-spacing: -0.025em;
+  }
+  .pr-sec-sub {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+  .pr-num { font-variant-numeric: tabular-nums; }
+
+  /* KPI плитки */
+  .pr-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .pr-kpi {
+    background: var(--dark2);
+    border: 1.5px solid #4c3648;
+    border-radius: 20px;
+    padding: 16px 18px;
+    min-width: 0;
+  }
+  .pr-kpi-lbl {
+    font: 700 10.5px/1.25 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .pr-kpi-val {
+    font-size: clamp(26px, 3.4vw, 36px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .pr-kpi-sub {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Разбивка тренировок и 8-недельная частота */
+  .pr-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .pr-panel {
+    background: var(--dark2);
+    border: 1.5px solid #4c3648;
+    border-radius: 20px;
+    padding: 18px;
+    min-width: 0;
+  }
+  .pr-panel-title {
+    font-weight: 900;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pr-panel-title small {
+    font: 700 10.5px/1 'Courier New', monospace;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: .5px;
+  }
+  .pr-break-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pr-break-row { display: flex; flex-direction: column; gap: 5px; }
+  .pr-break-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .pr-break-top span:last-child {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pr-break-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pr-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pr-bar-track {
+    height: 9px;
+    border-radius: 50px;
+    background: #1c121b;
+    overflow: hidden;
+  }
+  .pr-bar-fill {
+    height: 100%;
+    border-radius: 50px;
+    transition: width .35s cubic-bezier(.16, 1, .3, 1);
+  }
+  .pr-break-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Селектор упражнений для графика рабочих весов */
+  .pr-ex-prog {
+    margin-top: 14px;
+    background: var(--dark2);
+    border: 1.5px solid #4c3648;
+    border-radius: 20px;
+    padding: 18px;
+  }
+  .pr-select {
+    width: 100%;
+    max-width: 360px;
+    min-height: 44px;
+    padding: 10px 36px 10px 12px;
+    border-radius: 12px;
+    border: 2px solid #593e54;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dfc9d6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    background-size: 15px 15px;
+    -webkit-appearance: none;
+    appearance: none;
+    color: var(--text);
+    font: 700 14px/1.25 Arial, sans-serif;
+    color-scheme: dark;
+  }
+  .pr-select:focus { border-color: var(--pink); outline: none; }
+
+  /* Базовые параметры (рост, возраст, цель) */
+  .pr-base-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto;
+    gap: 10px;
+    align-items: end;
+    background: var(--dark2);
+    border: 1.5px solid #4c3648;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .pr-field { min-width: 0; }
+  .pr-field label {
+    display: block;
+    font: 700 10px/1.2 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: .55px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .pr-input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #593e54;
+    background: var(--bg);
+    color: var(--text);
+    font: 700 15px/1.25 Arial, sans-serif;
+    color-scheme: dark;
+    font-variant-numeric: tabular-nums;
+  }
+  .pr-input:focus { border-color: var(--pink); outline: none; }
+
+  /* Карточки-спарклайны основных параметров */
+  .pr-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pr-mcard {
+    text-align: left;
+    background: var(--dark2);
+    border: 1.5px solid #4c3648;
+    border-radius: 18px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    color: var(--text);
+    transition: border-color .18s, background .18s, transform .18s;
+  }
+  .pr-mcard:hover { border-color: #7c5875; transform: translateY(-1px); }
+  .pr-mcard[aria-pressed="true"] {
+    border-color: var(--pink);
+    background: #ff7db516;
+  }
+  .pr-mcard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .pr-mcard-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pr-mcard-val {
+    font-size: 23px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pr-mcard-val small {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-left: 3px;
+  }
+  .pr-mcard-delta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-height: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pr-mcard-spark {
+    width: 100%;
+    height: 28px;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* Большой интерактивный график */
+  .pr-chart-box {
+    background: var(--dark2);
+    border: 1.5px solid #4c3648;
+    border-radius: 22px;
+    padding: 18px;
+    margin-top: 14px;
+  }
+  .pr-chart-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .pr-chart-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .pr-chart-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pr-chart-stats b { color: var(--text); }
+  .pr-chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .pr-chart-svg .ch-pt { cursor: pointer; outline: none; }
+  .pr-chart-svg .ch-pt:focus-visible .ch-dot-ring { opacity: 1; }
+  .pr-readout {
+    margin-top: 10px;
+    min-height: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid #3f2b3b;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pr-readout b { color: var(--text); }
+  .pr-empty {
+    padding: 28px 18px;
+    text-align: center;
+    border: 1.5px dashed #593e54;
+    border-radius: 16px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  /* Форма замеров */
+  .pr-meas-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    background: var(--dark2);
+    border: 1.5px solid #4c3648;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .pr-meas-note-wrap { grid-column: span 3; }
+  .pr-meas-submit-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .pr-meas-submit-wrap button { width: 100%; }
+  .pr-form-hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: -6px 0 12px;
+    min-height: 16px;
+  }
+
+  /* Список / таблица замеров */
+  .pr-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pr-log-row {
+    background: var(--dark2);
+    border: 1.5px solid #483244;
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pr-log-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pr-log-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pr-log-chip {
+    background: var(--bg);
+    border: 1px solid #483244;
+    border-radius: 10px;
+    padding: 4px 9px;
+    font-size: 12px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .pr-log-chip span { color: var(--muted); margin-right: 4px; }
+  .pr-log-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .pr-log-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* Управление профилем и копией */
+  .pr-account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pr-account-grid .wk-action-btn { text-align: center; }
+  .pr-gate-card {
+    max-width: 520px;
+    margin: 0 auto 18px;
+    background: var(--dark);
+    border: 2.5px solid #483244;
+    border-radius: 29px;
+    padding: clamp(24px, 4vw, 38px);
+    text-align: center;
+  }
+  .pr-gate-card h2 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 28px); }
+  .pr-gate-card p { color: var(--muted); margin: 0 auto 18px; max-width: 400px; line-height: 1.5; font-size: 14.5px; }
+
   /* === АДАПТИВ === */
+  @media (max-width: 1080px) {
+    .plan-anchors { display: none; }
+  }
   @media (max-width: 920px) {
+    .pr-kpi-grid, .pr-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-two-col, .pr-account-grid { grid-template-columns: minmax(0, 1fr); }
+    .pr-base-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-meas-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-meas-note-wrap { grid-column: span 2; }
+    .pr-meas-submit-wrap { grid-column: span 2; }
+    .pr-base-grid .pr-save-base-wrap { grid-column: span 2; }
+
     .plan-anchors { display: none; }
     .ex-grid, .warmup-grid, .grid, .cat-list, .cat-list.compact, .lb-steps { grid-template-columns: 1fr; }
     .pk-list { grid-template-columns: minmax(0, 1fr); } .ex-grid { grid-template-columns: minmax(0, 1fr); } .ex-card { min-width: 0; }
@@ -1337,7 +1790,20 @@
     .calc-grid, .calc-out { grid-template-columns: 1fr; }
     .day-prog { text-align: left; }
     .nav-center { order: 3; width: 100%; justify-content: center; }
-    .page-tab { font-size: 12px; padding: 7px 10px; }
+    
+    .nav-center { gap: 3px; padding: 4px; }
+    .page-tab { font-size: 11px; padding: 6px 8px; }
+    .pr-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pr-kpi { padding: 13px; }
+    .pr-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pr-mcard { padding: 11px 12px; }
+    .pr-mcard-val { font-size: 20px; }
+    .pr-input, .pr-select { font-size: 16px; }
+    .pr-chart-box, .pr-panel, .pr-ex-prog { padding: 14px; }
+    .pr-meas-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; }
+    .pr-base-grid { padding: 12px; gap: 8px; }
+    #pfMetricPills button, #pfRangePills button { padding: 7px 10px; font-size: 12px; }
+
     .wk-week-strip { gap: 4px; } .wk-day-dot { padding: 6px 2px; font-size: 10.5px; } .wk-day-dot b { font-size: 13.5px; } .wk-card-actions { grid-template-columns: minmax(0, 1fr); } .wk-input, .wk-date-input, .wk-log-field input { font-size: 16px; } .pk-item { grid-template-columns: 68px minmax(0, 1fr) auto; gap: 8px; } .pk-thumb { width: 68px; } .pk-add-btn { padding: 7px 9px; font-size: 11.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1352,7 +1818,8 @@
   <a href="#plan" class="brand">Сила и форма</a>
   <div class="nav-center" role="tablist" aria-label="Страницы гида">
     <button type="button" class="page-tab" data-page="plan" aria-current="page">План 3 дня</button>
-    <button type="button" class="page-tab" data-page="workout">Моя тренировка</button>
+    <button type="button" class="page-tab" data-page="workout">Тренировка</button>
+    <button type="button" class="page-tab" data-page="profile">Профиль</button>
     <button type="button" class="page-tab" data-page="catalog">Каталог (81)</button>
   </div>
   <div class="nav-right">
@@ -1622,6 +2089,214 @@
         <h2 style="font-size:clamp(26px,3.6vw,38px);margin-bottom:4px;">История</h2>
         <div class="hint" id="wkHistHint">Последние сохранённые тренировки профиля.</div>
         <div class="hist-list" id="wkHistList"></div>
+      </section>
+    </div>
+  </div>
+
+  
+  <!-- ========================================== -->
+  <!-- СТРАНИЦА 4: ПРОФИЛЬ (#profile)             -->
+  <!-- ========================================== -->
+  <div id="page-profile" class="page">
+    <section class="hero pr-hero">
+      <div class="tag">Статистика · Параметры · Графики</div>
+      <h1 id="pfHeroTitle">Профиль</h1>
+      <p>Количество проведённых тренировок по дням, основные параметры тела и наглядные графики изменений во времени: вес, % жира, обхваты и рабочие веса.</p>
+      <div id="pfHeroBar"></div>
+    </section>
+
+    <div id="pfAuthGate" style="display:none;">
+      <div class="pr-gate-card">
+        <div class="tag sub-pink" style="display:inline-block;margin-bottom:10px;">Личный профиль</div>
+        <h2>Нужен вход в профиль</h2>
+        <p>История тренировок, основные параметры и графики прогресса сохраняются отдельно для каждого ника на этом устройстве.</p>
+        <button type="button" class="wk-action-btn" id="pfGoLoginBtn" style="padding:12px 24px;font-size:15px;">Войти или создать профиль</button>
+      </div>
+    </div>
+
+    <div id="pfWorkspace" style="display:none;">
+      <!-- 01: СВОДКА ТРЕНИРОВОК -->
+      <section class="pr-section wk-static">
+        <div class="pr-sec-head">
+          <div>
+            <div class="tag sub-pink">01 · Тренировки</div>
+            <h2>Сколько и каких проведено</h2>
+            <div class="pr-sec-sub" id="pfWorkoutSub">Считаются все сохранённые тренировки из раздела «Тренировка».</div>
+          </div>
+          <button type="button" class="wk-action-btn dark" id="pfGoWorkoutBtn">Перейти к тренировке</button>
+        </div>
+
+        <div class="pr-kpi-grid" id="pfKpiGrid"></div>
+
+        <div class="pr-two-col">
+          <div class="pr-panel">
+            <div class="pr-panel-title">
+              <span>Разбивка по типам</span>
+              <small id="pfBreakTotal">0 всего</small>
+            </div>
+            <div id="pfBreakdown"></div>
+          </div>
+          <div class="pr-panel">
+            <div class="pr-panel-title">
+              <span>Частота за 8 недель</span>
+              <small id="pfWeekAvg"></small>
+            </div>
+            <div id="pfWeekChart"></div>
+          </div>
+        </div>
+
+        <div class="pr-ex-prog">
+          <div class="pr-chart-top" style="margin-bottom:10px;">
+            <div>
+              <div class="pr-panel-title" style="margin-bottom:2px;"><span>Прогресс рабочих весов</span></div>
+              <div class="pr-sec-sub" style="margin-top:0;">Динамика весов по сохранённым тренировкам.</div>
+            </div>
+            <select id="pfExSelect" class="pr-select" aria-label="Выбор упражнения для графика весов"></select>
+          </div>
+          <div id="pfExChartWrap"></div>
+          <div class="pr-readout" id="pfExReadout"></div>
+        </div>
+      </section>
+
+      <!-- 02: ОСНОВНЫЕ ПАРАМЕТРЫ -->
+      <section class="pr-section wk-static">
+        <div class="pr-sec-head">
+          <div>
+            <div class="tag sub-gold">02 · Основные параметры</div>
+            <h2>Параметры тела</h2>
+            <div class="pr-sec-sub">Нажми на любую карточку ниже, чтобы открыть её подробный график за выбранный период.</div>
+          </div>
+        </div>
+
+        <form id="pfBaseForm" class="pr-base-grid" novalidate>
+          <div class="pr-field">
+            <label for="pfHeight">Рост, см</label>
+            <input type="text" id="pfHeight" class="pr-input" inputmode="decimal" placeholder="165">
+          </div>
+          <div class="pr-field">
+            <label for="pfAge">Возраст</label>
+            <input type="text" id="pfAge" class="pr-input" inputmode="numeric" placeholder="24">
+          </div>
+          <div class="pr-field">
+            <label for="pfGoal">Цель</label>
+            <select id="pfGoal" class="pr-select" style="max-width:none;">
+              <option value="Тонус и форма">Тонус и форма</option>
+              <option value="Набор мышц и силы">Набор мышц и силы</option>
+              <option value="Снижение % жира">Снижение % жира</option>
+              <option value="Поддержание формы">Поддержание формы</option>
+            </select>
+          </div>
+          <div class="pr-field pr-save-base-wrap">
+            <button type="submit" class="wk-action-btn alt" style="width:100%;white-space:nowrap;">Сохранить</button>
+          </div>
+        </form>
+
+        <div class="pr-metrics-grid" id="pfMetricsGrid"></div>
+      </section>
+
+      <!-- 03: ИНТЕРАКТИВНЫЕ ГРАФИКИ ПАРАМЕТРОВ -->
+      <section class="pr-section wk-static" id="pfChartSection">
+        <div class="pr-sec-head" style="margin-bottom:12px;">
+          <div>
+            <div class="tag sub-pink">03 · Динамика</div>
+            <h2>Графики со временем</h2>
+          </div>
+        </div>
+
+        <div class="pills" id="pfMetricPills" aria-label="Выбор параметра"></div>
+        <div class="pills" id="pfRangePills" aria-label="Выбор периода" style="margin-top:8px;"></div>
+
+        <div class="pr-chart-box">
+          <div class="pr-chart-top">
+            <div>
+              <div class="pr-chart-title" id="pfChartTitle">Вес</div>
+              <div class="pr-chart-stats" id="pfChartStats"></div>
+            </div>
+          </div>
+          <div id="pfMainChartWrap"></div>
+          <div class="pr-readout" id="pfMainReadout"></div>
+        </div>
+      </section>
+
+      <!-- 04: ДОБАВИТЬ ЗАМЕР И ЖУРНАЛ -->
+      <section class="pr-section wk-static" id="pfMeasSection">
+        <div class="pr-sec-head">
+          <div>
+            <div class="tag sub-gold">04 · Замеры</div>
+            <h2>Добавить или обновить замер</h2>
+            <div class="pr-sec-sub">Заполняй только те поля, которые измерила сегодня — пустые не сотрут старые данные за эту же дату.</div>
+          </div>
+        </div>
+
+        <form id="pfMeasForm" class="pr-meas-form" novalidate>
+          <div class="pr-field">
+            <label for="pmDate">Дата</label>
+            <input type="date" id="pmDate" class="pr-input" required>
+          </div>
+          <div class="pr-field">
+            <label for="pmWeight">Вес, кг</label>
+            <input type="text" id="pmWeight" class="pr-input" inputmode="decimal" placeholder="58.5">
+          </div>
+          <div class="pr-field">
+            <label for="pmBodyFat">% жира</label>
+            <input type="text" id="pmBodyFat" class="pr-input" inputmode="decimal" placeholder="22.4">
+          </div>
+          <div class="pr-field">
+            <label for="pmWaist">Талия, см</label>
+            <input type="text" id="pmWaist" class="pr-input" inputmode="decimal" placeholder="64">
+          </div>
+          <div class="pr-field">
+            <label for="pmHips">Бёдра, см</label>
+            <input type="text" id="pmHips" class="pr-input" inputmode="decimal" placeholder="95">
+          </div>
+          <div class="pr-field">
+            <label for="pmChest">Грудь, см</label>
+            <input type="text" id="pmChest" class="pr-input" inputmode="decimal" placeholder="86">
+          </div>
+          <div class="pr-field">
+            <label for="pmThigh">Бедро, см</label>
+            <input type="text" id="pmThigh" class="pr-input" inputmode="decimal" placeholder="54">
+          </div>
+          <div class="pr-field">
+            <label for="pmArm">Рука, см</label>
+            <input type="text" id="pmArm" class="pr-input" inputmode="decimal" placeholder="26">
+          </div>
+          <div class="pr-field pr-meas-note-wrap">
+            <label for="pmNote">Заметка (необязательно)</label>
+            <input type="text" id="pmNote" class="pr-input" maxlength="140" placeholder="Например: утром натощак">
+          </div>
+          <div class="pr-field pr-meas-submit-wrap">
+            <button type="submit" id="pmSubmitBtn" class="wk-action-btn mint">Сохранить замер</button>
+          </div>
+        </form>
+        <div class="pr-form-hint" id="pfMeasHint"></div>
+
+        <div class="pr-panel-title" style="margin-top:8px;">
+          <span>Журнал замеров</span>
+          <small id="pfLogCount">0 записей</small>
+        </div>
+        <div class="pr-log-list" id="pfMeasList"></div>
+      </section>
+
+      <!-- 05: АККАУНТ И РЕЗЕРВНАЯ КОПИЯ -->
+      <section class="pr-section wk-static">
+        <div class="pr-sec-head" style="margin-bottom:12px;">
+          <div>
+            <div class="tag sub-pink">05 · Профиль и данные</div>
+            <h2>Резервная копия</h2>
+            <div class="pr-sec-sub">Копия сохраняет тренировки, веса, параметры тела и все точки графиков в одном JSON-файле для переноса на другой телефон.</div>
+          </div>
+        </div>
+        <div class="pr-account-grid">
+          <button type="button" class="wk-action-btn alt" id="pfExportBtn">Скачать резервную копию (JSON)</button>
+          <label class="wk-action-btn soft" style="cursor:pointer;">
+            Загрузить копию (JSON)
+            <input type="file" id="pfImportInput" accept="application/json,.json" hidden>
+          </label>
+          <button type="button" class="wk-action-btn dark" id="pfSwitchBtn">Выйти / сменить профиль</button>
+          <button type="button" class="wk-action-btn dark" id="pfDeleteBtn" style="border-color:#ff9eb5;color:#ff9eb5;">Удалить профиль с устройства</button>
+        </div>
+        <div id="pfMsg" class="auth-note" style="color:var(--mint);"></div>
       </section>
     </div>
   </div>
@@ -1962,16 +2637,18 @@ const CATALOG = [
   }
 ];
 
-// === МАРШРУТИЗАЦИЯ 3 СТРАНИЦ (#plan / #workout / #catalog) ===
+// === МАРШРУТИЗАЦИЯ 4 СТРАНИЦ (#plan / #workout / #profile / #catalog) ===
 function showPage(name) {
-  const page = ['plan', 'workout', 'catalog'].includes(name) ? name : 'plan';
+  const page = ['plan', 'workout', 'profile', 'catalog'].includes(name) ? name : 'plan';
   $('page-plan').classList.toggle('active', page === 'plan');
   $('page-workout').classList.toggle('active', page === 'workout');
+  $('page-profile').classList.toggle('active', page === 'profile');
   $('page-catalog').classList.toggle('active', page === 'catalog');
   $('planAnchors').style.display = page === 'plan' ? '' : 'none';
   document.querySelectorAll('.page-tab').forEach(b => b.setAttribute('aria-current', b.dataset.page === page ? 'page' : 'false'));
   if (location.hash !== '#' + page) history.replaceState(null, '', '#' + page);
   if (page === 'workout' && typeof renderWorkoutPage === 'function') renderWorkoutPage();
+  if (page === 'profile' && typeof renderProfilePage === 'function') renderProfilePage();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(syncMotionVideos, 80);
 }
@@ -2691,26 +3368,56 @@ async function hashPassword(password, saltHex, algoHint) {
   return { hash: acc, algo: 'sha256-fb' };
 }
 
+function defaultBodyProfile() {
+  return { height: '', age: '', goal: 'Тонус и форма' };
+}
+function sanitizeMeasurements(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter(m => m && typeof m === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String(m.date || '')))
+    .map(m => {
+      const num = v => (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) ? null : Math.round(Number(v) * 100) / 100;
+      return {
+        id: String(m.id || ('m-' + m.date)),
+        date: String(m.date),
+        weight: num(m.weight),
+        bodyFat: num(m.bodyFat),
+        waist: num(m.waist),
+        hips: num(m.hips),
+        chest: num(m.chest),
+        thigh: num(m.thigh),
+        arm: num(m.arm),
+        note: String(m.note || '').slice(0, 140)
+      };
+    })
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
 function emptyProfile() {
   return {
     sessions: {},      // dateStr -> { dayType, customCats, fmt, rotateSeed, items: [{ key, done, pinned, weight, reps, reason }] }
     history: [],       // [{ id, date, dayType, title, savedAt, items: [{ key, done, weight, reps, pinned }] }]
     lastWeights: {},   // exKey -> { weight, reps, date }
-    prefs: { fmt: 'all', customCats: ['glutes', 'back', 'core'] }
+    prefs: { fmt: 'all', customCats: ['glutes', 'back', 'core'] },
+    bodyProfile: defaultBodyProfile(),
+    measurements: []   // [{ id, date, weight, bodyFat, waist, hips, chest, thigh, arm, note }]
+  };
+}
+function normalizeProfileData(raw) {
+  if (!raw || typeof raw !== 'object') return emptyProfile();
+  return {
+    sessions: raw.sessions && typeof raw.sessions === 'object' ? raw.sessions : {},
+    history: Array.isArray(raw.history) ? raw.history : [],
+    lastWeights: raw.lastWeights && typeof raw.lastWeights === 'object' ? raw.lastWeights : {},
+    prefs: Object.assign({ fmt: 'all', customCats: ['glutes', 'back', 'core'] }, raw.prefs || {}),
+    bodyProfile: Object.assign(defaultBodyProfile(), raw.bodyProfile && typeof raw.bodyProfile === 'object' ? raw.bodyProfile : {}),
+    measurements: sanitizeMeasurements(raw.measurements)
   };
 }
 function loadProfile(norm) {
   if (!norm) return emptyProfile();
   try {
     const raw = JSON.parse(localStorage.getItem(PROFILE_PREFIX + norm) || 'null');
-    if (raw && typeof raw === 'object') {
-      return {
-        sessions: raw.sessions && typeof raw.sessions === 'object' ? raw.sessions : {},
-        history: Array.isArray(raw.history) ? raw.history : [],
-        lastWeights: raw.lastWeights && typeof raw.lastWeights === 'object' ? raw.lastWeights : {},
-        prefs: Object.assign({ fmt: 'all', customCats: ['glutes', 'back', 'core'] }, raw.prefs || {})
-      };
-    }
+    return normalizeProfileData(raw);
   } catch (e) {}
   return emptyProfile();
 }
@@ -2760,7 +3467,7 @@ function updateAuthNavUI() {
   if (norm && users[norm]) {
     btn.classList.add('is-in');
     btn.innerHTML = `<span class="auth-dot"></span>@${escAttr(users[norm].display)}`;
-    btn.onclick = () => openProfileModal();
+    btn.onclick = () => showPage('profile');
   } else {
     btn.classList.remove('is-in');
     btn.textContent = 'Войти';
@@ -2992,7 +3699,7 @@ function renderWorkoutPage() {
       </div>
     </div>
   `;
-  $('wkOpenProfileBtn').onclick = openProfileModal;
+  $('wkOpenProfileBtn').onclick = () => showPage('profile');
   $('wkLogoutBtn').onclick = () => {
     setSessionNick('');
     activeProfile = null;
@@ -3366,7 +4073,8 @@ $('authForm').onsubmit = async ev => {
       // Если есть старые отметки из общего плана и профиль пуст — аккуратно предложим? Просто держим чистый профиль
       $('authPass').value = '';
       showToast(`Привет, ${rawNick}! Профиль создан`);
-      renderWorkoutPage();
+      if (pendingAuthPage === 'profile') { pendingAuthPage = ''; showPage('profile'); }
+      else renderWorkoutPage();
     } else {
       const u = users[norm];
       if (!u) {
@@ -3382,7 +4090,8 @@ $('authForm').onsubmit = async ev => {
       activeProfile = loadProfile(norm);
       $('authPass').value = '';
       showToast(`С возвращением, ${u.display}!`);
-      renderWorkoutPage();
+      if (pendingAuthPage === 'profile') { pendingAuthPage = ''; showPage('profile'); }
+      else renderWorkoutPage();
     }
   } finally {
     $('authSubmitBtn').disabled = false;
@@ -3539,6 +4248,9 @@ $('pkSearch').oninput = e => { pkQuery = e.target.value; renderPicker(); };
 
 // === МОДАЛЬНОЕ ОКНО ПРОФИЛЯ / ЭКСПОРТ / ИМПОРТ ===
 function openProfileModal() {
+  showPage('profile');
+}
+function openLegacyProfileModal() {
   const norm = getSessionNick();
   const users = loadUsers();
   if (!norm || !users[norm]) { showPage('workout'); return; }
@@ -3571,12 +4283,7 @@ $('prImportInput').onchange = e => {
       const data = JSON.parse(String(reader.result));
       const p = data.profile || data;
       if (!p || typeof p !== 'object' || (!p.history && !p.sessions)) throw new Error('bad format');
-      activeProfile = {
-        sessions: p.sessions && typeof p.sessions === 'object' ? p.sessions : {},
-        history: Array.isArray(p.history) ? p.history : [],
-        lastWeights: p.lastWeights && typeof p.lastWeights === 'object' ? p.lastWeights : {},
-        prefs: Object.assign({ fmt: 'all', customCats: ['glutes', 'back', 'core'] }, p.prefs || {})
-      };
+      activeProfile = normalizeProfileData(p);
       saveProfile();
       $('prMsg').textContent = `Копия загружена (${activeProfile.history.length} тренировок).`;
       renderWorkoutPage();
@@ -3623,9 +4330,721 @@ document.addEventListener('keydown', e => {
   }
 });
 
+
+// === СТРАНИЦА ПРОФИЛЯ: СТАТИСТИКА, ПАРАМЕТРЫ И SVG-ГРАФИКИ ===
+let pendingAuthPage = '';
+let pfMetric = 'weight';
+let pfRangeDays = 90; // 30 | 90 | 365 | 0 (всё время)
+let pfExKey = '';
+let pfEditingDate = '';
+let pfDelArmed = false, pfDelTimer = null;
+
+const BODY_METRICS = [
+  { key: 'weight',  label: 'Вес',    unit: 'кг',    color: '#ff7db5', dec: 1, minSpan: 1.0 },
+  { key: 'bodyFat', label: '% жира', unit: '%',     color: '#ffb296', dec: 1, minSpan: 1.0 },
+  { key: 'waist',   label: 'Талия',  unit: 'см',    color: '#c6b2ff', dec: 1, minSpan: 1.0 },
+  { key: 'hips',    label: 'Бёдра',  unit: 'см',    color: '#ffe39c', dec: 1, minSpan: 1.0 },
+  { key: 'chest',   label: 'Грудь',  unit: 'см',    color: '#9be7cf', dec: 1, minSpan: 1.0 },
+  { key: 'thigh',   label: 'Бедро',  unit: 'см',    color: '#ff7db5', dec: 1, minSpan: 1.0 },
+  { key: 'arm',     label: 'Рука',   unit: 'см',    color: '#c6b2ff', dec: 1, minSpan: 0.8 },
+  { key: 'bmi',     label: 'ИМТ',    unit: 'кг/м²', color: '#ffe39c', dec: 1, minSpan: 0.8, computed: true }
+];
+const DAY_COLORS = {
+  day1: '#ff7db5',
+  day2: '#c6b2ff',
+  day3: '#ffb296',
+  custom: '#ffe39c'
+};
+
+function parseNum(v) {
+  if (v === null || v === undefined) return null;
+  const cleaned = String(v).trim().replace(',', '.');
+  if (!cleaned) return null;
+  const m = cleaned.match(/-?\d+(?:\.\d+)?/);
+  if (!m) return null;
+  const n = Number(m[0]);
+  return Number.isFinite(n) ? n : null;
+}
+function fmtVal(n, dec = 1) {
+  if (n === null || n === undefined || !Number.isFinite(Number(n))) return '—';
+  const r = Math.round(Number(n) * Math.pow(10, dec)) / Math.pow(10, dec);
+  return Number.isInteger(r) ? String(r) : r.toFixed(dec).replace(/\.0$/, '').replace('.', ',');
+}
+function fmtDelta(d, unit, dec = 1) {
+  if (d === null || d === undefined || !Number.isFinite(Number(d))) return '';
+  const r = Math.round(Number(d) * Math.pow(10, dec)) / Math.pow(10, dec);
+  const sign = r > 0 ? '+' : '';
+  const body = Number.isInteger(r) ? String(r) : r.toFixed(dec).replace(/\.0$/, '').replace('.', ',');
+  return `${sign}${body}${unit ? ' ' + unit : ''}`;
+}
+function fmtShortDate(s) {
+  const d = parseDateStr(s);
+  return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }).replace('.', '');
+}
+
+function computeBMI(weightKg, heightCm) {
+  const w = Number(weightKg), h = Number(heightCm);
+  if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 50) return null;
+  const hm = h / 100;
+  return Math.round((w / (hm * hm)) * 10) / 10;
+}
+
+function getMetricSeries(profile, metricKey, rangeDays = 0) {
+  const list = sanitizeMeasurements(profile && profile.measurements);
+  const h = parseNum(profile && profile.bodyProfile && profile.bodyProfile.height);
+  const td = todayStr();
+  let pts = [];
+  list.forEach(m => {
+    if (rangeDays > 0 && daysBetween(m.date, td) > rangeDays) return;
+    const val = metricKey === 'bmi' ? (m.weight !== null ? computeBMI(m.weight, h) : null) : m[metricKey];
+    if (val !== null && Number.isFinite(Number(val))) {
+      pts.push({ date: m.date, value: Number(val), note: m.note || '' });
+    }
+  });
+  return pts;
+}
+
+function getWorkoutStats(profile, refDateStr) {
+  const td = refDateStr || todayStr();
+  const hist = Array.isArray(profile && profile.history) ? profile.history : [];
+  const counts = { day1: 0, day2: 0, day3: 0, custom: 0 };
+  const lastDate = { day1: '', day2: '', day3: '', custom: '' };
+  let last7 = 0, last30 = 0, doneEx = 0;
+
+  hist.forEach(h => {
+    const dt = counts[h.dayType] !== undefined ? h.dayType : 'custom';
+    counts[dt] += 1;
+    if (!lastDate[dt] || h.date > lastDate[dt]) lastDate[dt] = h.date;
+    const ago = daysBetween(h.date, td);
+    if (ago >= 0 && ago < 7) last7 += 1;
+    if (ago >= 0 && ago < 30) last30 += 1;
+    (h.items || []).forEach(it => { if (it.done) doneEx += 1; });
+  });
+
+  // 8 последних календарных недель (Пн–Вс)
+  const base = parseDateStr(td);
+  const dow = (base.getDay() + 6) % 7;
+  const curMon = new Date(base); curMon.setDate(base.getDate() - dow);
+  const weeks = [];
+  for (let i = 7; i >= 0; i--) {
+    const ws = new Date(curMon); ws.setDate(curMon.getDate() - i * 7);
+    const we = new Date(ws); we.setDate(ws.getDate() + 6);
+    const sStr = toDateStr(ws), eStr = toDateStr(we);
+    const cnt = hist.filter(h => h.date >= sStr && h.date <= eStr).length;
+    weeks.push({ start: sStr, end: eStr, label: fmtShortDate(sStr), count: cnt, isCurrent: i === 0 });
+  }
+  const avg8 = Math.round((weeks.reduce((a, w) => a + w.count, 0) / 8) * 10) / 10;
+
+  return { total: hist.length, last7, last30, doneEx, counts, lastDate, weeks, avg8 };
+}
+
+function getExerciseWeightOptions(profile) {
+  const byKey = {};
+  const hist = [...((profile && profile.history) || [])].sort((a, b) => (a.date + (a.savedAt || '')).localeCompare(b.date + (b.savedAt || '')));
+  hist.forEach(h => {
+    (h.items || []).forEach(it => {
+      const w = parseNum(it.weight);
+      if (w === null || w <= 0) return;
+      if (!byKey[it.key]) byKey[it.key] = {};
+      byKey[it.key][h.date] = { date: h.date, value: w, note: it.reps ? `Повт.: ${it.reps}` : '' };
+    });
+  });
+  // Также учитываем свежие веса из lastWeights, если ещё не сохранили тренировку в историю
+  Object.entries((profile && profile.lastWeights) || {}).forEach(([k, info]) => {
+    const w = parseNum(info && info.weight);
+    if (w === null || w <= 0) return;
+    if (!byKey[k]) byKey[k] = {};
+    if (info.date && !byKey[k][info.date]) {
+      byKey[k][info.date] = { date: info.date, value: w, note: info.reps ? `Повт.: ${info.reps}` : '' };
+    }
+  });
+  return Object.keys(byKey).map(k => {
+    const pts = Object.values(byKey[k]).sort((a, b) => a.date.localeCompare(b.date));
+    const vals = pts.map(p => p.value);
+    const spread = vals.length >= 2 ? (Math.max(...vals) - Math.min(...vals)) : 0;
+    return { key: k, name: EX_INDEX[k] ? EX_INDEX[k].name : k, pts, spread };
+  }).sort((a, b) => (b.spread > 0 ? 1 : 0) - (a.spread > 0 ? 1 : 0) || b.pts.length - a.pts.length || b.spread - a.spread || a.name.localeCompare(b.name));
+}
+
+function buildSparklineSVG(pts, color) {
+  if (!pts || pts.length < 2) {
+    return `<svg class="pr-mcard-spark" viewBox="0 0 120 28" aria-hidden="true"><line x1="2" y1="20" x2="118" y2="20" stroke="#4c3648" stroke-width="1.5" stroke-dasharray="3 4"/></svg>`;
+  }
+  const vals = pts.map(p => p.value);
+  let mn = Math.min(...vals), mx = Math.max(...vals);
+  if (mx - mn < 0.001) { mn -= 1; mx += 1; }
+  const W = 120, H = 28, px = 3, py = 4;
+  const coords = pts.map((p, i) => {
+    const x = px + (i / (pts.length - 1)) * (W - px * 2);
+    const y = py + (1 - (p.value - mn) / (mx - mn)) * (H - py * 2);
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  });
+  const line = coords.map(c => c.join(',')).join(' ');
+  const last = coords[coords.length - 1];
+  return `<svg class="pr-mcard-spark" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <polyline points="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="3" fill="${color}"/>
+  </svg>`;
+}
+
+function buildWeekBarsSVG(weeks) {
+  const maxC = Math.max(2, ...weeks.map(w => w.count));
+  const W = 440, H = 176, padL = 12, padR = 12, padT = 26, padB = 30;
+  const innerW = W - padL - padR;
+  const innerH = H - padT - padB;
+  const step = innerW / weeks.length;
+  const barW = Math.min(34, step * 0.62);
+  let out = `<svg class="pr-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Частота тренировок за 8 недель">`;
+  out += `<line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="#593e54" stroke-width="1.5"/>`;
+  weeks.forEach((w, i) => {
+    const x = padL + i * step + (step - barW) / 2;
+    const h = w.count > 0 ? Math.max(10, (w.count / maxC) * innerH) : 4;
+    const y = padT + innerH - h;
+    const fill = w.count === 0 ? '#3f2b3b' : (w.isCurrent ? '#ff7db5' : '#c6b2ff');
+    const lblX = x + barW / 2;
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="7" fill="${fill}"/>`;
+    if (w.count > 0) {
+      out += `<text x="${lblX.toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" fill="#fff5f8" font-size="12" font-weight="800" font-family="Arial, sans-serif">${w.count}</text>`;
+    }
+    out += `<text x="${lblX.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="${w.isCurrent ? '#ffe39c' : '#dfc9d6'}" font-size="10.5" font-weight="${w.isCurrent ? '800' : '600'}" font-family="Arial, sans-serif">${escAttr(w.label)}</text>`;
+  });
+  out += `</svg>`;
+  return out;
+}
+
+function buildLineChartSVG(pts, opts) {
+  const { color = '#ff7db5', unit = '', dec = 1, minSpan = 1, gradId = 'lg-main', activeIdx = -1, label = '' } = opts || {};
+  if (!pts || !pts.length) {
+    return `<div class="pr-empty">${escAttr(opts.emptyMsg || 'Пока нет замеров для этого параметра. Добавь первый замер ниже — здесь появится график.')}</div>`;
+  }
+  const isCompact = typeof window !== 'undefined' && window.innerWidth <= 560;
+  const W = isCompact ? 380 : 680;
+  const H = isCompact ? 220 : 250;
+  const padL = isCompact ? 46 : 56;
+  const padR = isCompact ? 24 : 26;
+  const padT = isCompact ? 20 : 24;
+  const padB = isCompact ? 32 : 36;
+  const fsY = isCompact ? 12.5 : 13;
+  const fsX = isCompact ? 11.5 : 12.5;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const vals = pts.map(p => p.value);
+  let mn = Math.min(...vals), mx = Math.max(...vals);
+  const rawSpan = mx - mn;
+  const span = Math.max(minSpan, rawSpan * 1.28);
+  const mid = (mn + mx) / 2;
+  mn = Math.max(0, mid - span / 2);
+  mx = mn + span;
+  if (Math.min(...vals) < mn) mn = Math.min(...vals) - span * 0.1;
+  const effSpan = Math.max(0.01, mx - mn);
+
+  const coords = pts.map((p, i) => {
+    const x = pts.length === 1 ? padL + innerW / 2 : padL + (i / (pts.length - 1)) * innerW;
+    const y = padT + (1 - (p.value - mn) / effSpan) * innerH;
+    return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, p, i };
+  });
+
+  // Сетка Y (4 линии)
+  let grid = '';
+  const ticks = 3;
+  for (let t = 0; t <= ticks; t++) {
+    const frac = t / ticks;
+    const val = mx - frac * effSpan;
+    const y = padT + frac * innerH;
+    grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#483244" stroke-width="1" stroke-dasharray="${t === ticks ? 'none' : '4 5'}"/>`;
+    grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#dfc9d6" font-size="${fsY}" font-weight="700" font-family="Arial, sans-serif">${escAttr(fmtVal(val, dec))}</text>`;
+  }
+
+  // Подписи оси X (меньше меток на узком экране, чтобы не наезжали)
+  let xLabels = '';
+  const maxX = Math.min(isCompact ? 4 : 5, coords.length);
+  const labelIdxs = new Set();
+  if (coords.length <= maxX) coords.forEach(c => labelIdxs.add(c.i));
+  else {
+    for (let k = 0; k < maxX; k++) labelIdxs.add(Math.round((k / (maxX - 1)) * (coords.length - 1)));
+  }
+  coords.forEach(c => {
+    if (!labelIdxs.has(c.i)) return;
+    xLabels += `<text x="${c.x}" y="${H - 10}" text-anchor="middle" fill="#dfc9d6" font-size="${fsX}" font-weight="700" font-family="Arial, sans-serif">${escAttr(fmtShortDate(c.p.date))}</text>`;
+  });
+
+  let series = '';
+  if (coords.length >= 2) {
+    const lineD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x},${c.y}`).join(' ');
+    const areaD = `${lineD} L${coords[coords.length - 1].x},${padT + innerH} L${coords[0].x},${padT + innerH} Z`;
+    series += `<defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.30"/><stop offset="100%" stop-color="${color}" stop-opacity="0.02"/></linearGradient></defs>`;
+    series += `<path d="${areaD}" fill="url(#${gradId})"/>`;
+    series += `<path d="${lineD}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else {
+    const c = coords[0];
+    series += `<line x1="${padL}" y1="${c.y}" x2="${W - padR}" y2="${c.y}" stroke="${color}" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.5"/>`;
+    series += `<text x="${c.x}" y="${c.y - 18}" text-anchor="middle" fill="#fff5f8" font-size="13" font-weight="800" font-family="Arial, sans-serif">${escAttr(fmtVal(c.p.value, dec) + (unit ? ' ' + unit : ''))}</text>`;
+  }
+
+  const sel = activeIdx >= 0 && activeIdx < coords.length ? activeIdx : coords.length - 1;
+  const selC = coords[sel];
+  const guide = `<line x1="${selC.x}" y1="${padT}" x2="${selC.x}" y2="${padT + innerH}" stroke="${color}" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>`;
+
+  const dots = coords.map(c => {
+    const isAct = c.i === sel;
+    return `<g class="ch-pt" tabindex="0" role="button" data-idx="${c.i}" aria-label="${escAttr(fmtDateRu(c.p.date) + ': ' + fmtVal(c.p.value, dec) + ' ' + unit)}">
+      <circle cx="${c.x}" cy="${c.y}" r="16" fill="transparent"/>
+      <circle class="ch-dot-ring" cx="${c.x}" cy="${c.y}" r="10" fill="${color}" fill-opacity="0.24" opacity="${isAct ? '1' : '0'}"/>
+      <circle cx="${c.x}" cy="${c.y}" r="${isAct ? '6' : '4.5'}" fill="${isAct ? '#fff5f8' : color}" stroke="${isAct ? color : '#181018'}" stroke-width="2.5"/>
+    </g>`;
+  }).join('');
+
+  return `<svg class="pr-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escAttr(label || 'График')}">
+    ${grid}${guide}${series}${xLabels}${dots}
+  </svg>`;
+}
+
+function formatReadoutHTML(pts, idx, unit, dec = 1, emptyHint = '') {
+  if (!pts || !pts.length) return emptyHint || '<span>Добавь первый замер, чтобы увидеть точные значения по точкам.</span>';
+  const i = idx >= 0 && idx < pts.length ? idx : pts.length - 1;
+  const cur = pts[i];
+  const prev = i > 0 ? pts[i - 1] : null;
+  const deltaPrev = prev ? fmtDelta(cur.value - prev.value, unit, dec) : '';
+  const extra = cur.note ? ` · ${escAttr(cur.note)}` : '';
+  return `<span><b>${escAttr(fmtDateRu(cur.date))}</b> · <b>${escAttr(fmtVal(cur.value, dec))}${unit ? ' ' + escAttr(unit) : ''}</b>${extra}</span>
+          <span>${prev ? `к прошлому: <b>${escAttr(deltaPrev)}</b>` : (pts.length === 1 ? 'Добавь второй замер для линии тренда' : 'Первая точка в периоде')}</span>`;
+}
+
+function wireInteractiveChart(wrapEl, readoutEl, pts, chartOpts) {
+  let active = pts.length - 1;
+  const paint = () => {
+    wrapEl.innerHTML = buildLineChartSVG(pts, Object.assign({}, chartOpts, { activeIdx: active }));
+    readoutEl.innerHTML = formatReadoutHTML(pts, active, chartOpts.unit, chartOpts.dec, chartOpts.emptyReadout);
+    wrapEl.querySelectorAll('.ch-pt').forEach(g => {
+      const idx = Number(g.dataset.idx);
+      const select = () => { if (active !== idx) { active = idx; paint(); } };
+      g.onclick = select;
+      g.onmouseenter = select;
+      g.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(); } };
+    });
+  };
+  paint();
+}
+
+function renderProfilePage() {
+  updateAuthNavUI();
+  const norm = getSessionNick();
+  const users = loadUsers();
+  const loggedIn = Boolean(norm && users[norm]);
+
+  if (!loggedIn) {
+    activeProfile = null;
+    $('pfHeroTitle').textContent = 'Профиль';
+    $('pfHeroBar').innerHTML = '';
+    $('pfAuthGate').style.display = 'block';
+    $('pfWorkspace').style.display = 'none';
+    return;
+  }
+
+  if (!activeProfile) activeProfile = loadProfile(norm);
+  $('pfAuthGate').style.display = 'none';
+  $('pfWorkspace').style.display = 'block';
+
+  const u = users[norm];
+  const createdStr = u.createdAt ? fmtShortDate(u.createdAt.slice(0, 10)) : '';
+  const stats = getWorkoutStats(activeProfile, todayStr());
+  $('pfHeroTitle').textContent = `@${u.display}`;
+  $('pfHeroBar').innerHTML = `
+    <div class="wk-profile-bar">
+      <div class="wk-profile-info">
+        <span class="wk-nick-pill">${escAttr(activeProfile.bodyProfile.goal || 'Тонус и форма')}</span>
+        <span>Тренировок: <b class="pr-num">${stats.total}</b></span>
+        <span>Замеров: <b class="pr-num">${activeProfile.measurements.length}</b></span>
+        ${createdStr ? `<span>В профиле с <b>${escAttr(createdStr)}</b></span>` : ''}
+      </div>
+      <div class="wk-profile-actions">
+        <button type="button" class="wk-mini-btn danger" id="pfTopLogoutBtn">Выйти</button>
+      </div>
+    </div>
+  `;
+  $('pfTopLogoutBtn').onclick = () => {
+    setSessionNick('');
+    activeProfile = null;
+    showToast('Вышли из профиля');
+    renderProfilePage();
+  };
+
+  // === 01. KPI + разбивка по типам + частота 8 недель ===
+  $('pfKpiGrid').innerHTML = `
+    <div class="pr-kpi">
+      <div class="pr-kpi-lbl">Всего тренировок</div>
+      <div class="pr-kpi-val">${stats.total}</div>
+      <div class="pr-kpi-sub">${stats.total ? 'сохранено в журнале' : 'пока нет записей'}</div>
+    </div>
+    <div class="pr-kpi">
+      <div class="pr-kpi-lbl">За 7 дней</div>
+      <div class="pr-kpi-val">${stats.last7}</div>
+      <div class="pr-kpi-sub">в среднем ${fmtVal(stats.avg8, 1)} / нед.</div>
+    </div>
+    <div class="pr-kpi">
+      <div class="pr-kpi-lbl">За 30 дней</div>
+      <div class="pr-kpi-val">${stats.last30}</div>
+      <div class="pr-kpi-sub">последний месяц</div>
+    </div>
+    <div class="pr-kpi">
+      <div class="pr-kpi-lbl">Упражнений выполнено</div>
+      <div class="pr-kpi-val">${stats.doneEx}</div>
+      <div class="pr-kpi-sub">отмечено готовыми</div>
+    </div>
+  `;
+  $('pfBreakTotal').textContent = `${stats.total} всего`;
+  $('pfWeekAvg').textContent = `средн. ${fmtVal(stats.avg8, 1)}/нед`;
+
+  const dayRows = ['day1', 'day2', 'day3', 'custom'].map(id => {
+    const bp = DAY_BLUEPRINTS[id];
+    const cnt = stats.counts[id] || 0;
+    const pct = stats.total ? Math.round((cnt / stats.total) * 100) : 0;
+    const last = stats.lastDate[id] ? `последняя: ${fmtDateRu(stats.lastDate[id])}` : 'ещё не проводилась';
+    return `<div class="pr-break-row">
+      <div class="pr-break-top">
+        <span class="pr-break-name"><i class="pr-swatch" style="background:${DAY_COLORS[id]}"></i>${escAttr(bp.title)}</span>
+        <span>${cnt} (${pct}%)</span>
+      </div>
+      <div class="pr-bar-track"><div class="pr-bar-fill" style="width:${pct}%;background:${DAY_COLORS[id]};"></div></div>
+      <div class="pr-break-meta">${escAttr(last)}</div>
+    </div>`;
+  }).join('');
+  $('pfBreakdown').innerHTML = `<div class="pr-break-list">${dayRows}</div>`;
+  $('pfWeekChart').innerHTML = buildWeekBarsSVG(stats.weeks);
+
+  // Прогресс рабочих весов по упражнениям
+  const exOpts = getExerciseWeightOptions(activeProfile);
+  const exSel = $('pfExSelect');
+  const exWrap = $('pfExChartWrap');
+  const exOut = $('pfExReadout');
+  if (!exOpts.length) {
+    exSel.style.display = 'none';
+    exWrap.innerHTML = `<div class="pr-empty">Записывай вес на карточках во вкладке «Тренировка» — здесь появится график прогресса по каждому упражнению.</div>`;
+    exOut.style.display = 'none';
+  } else {
+    exSel.style.display = '';
+    exOut.style.display = 'flex';
+    if (!exOpts.some(o => o.key === pfExKey)) pfExKey = exOpts[0].key;
+    exSel.innerHTML = exOpts.map(o => `<option value="${escAttr(o.key)}"${o.key === pfExKey ? ' selected' : ''}>${escAttr(o.name)} (${o.pts.length})</option>`).join('');
+    const chosen = exOpts.find(o => o.key === pfExKey);
+    wireInteractiveChart(exWrap, exOut, chosen.pts, {
+      color: '#9be7cf',
+      unit: 'кг',
+      dec: 1,
+      minSpan: 2,
+      gradId: 'lg-ex-prog',
+      label: chosen.name,
+      emptyMsg: 'Нет записей веса для этого упражнения.'
+    });
+    exSel.onchange = () => {
+      pfExKey = exSel.value;
+      const nxt = exOpts.find(o => o.key === pfExKey);
+      if (nxt) wireInteractiveChart(exWrap, exOut, nxt.pts, { color: '#9be7cf', unit: 'кг', dec: 1, minSpan: 2, gradId: 'lg-ex-prog', label: nxt.name });
+    };
+  }
+
+  // === 02. База профиля и карточки параметров со спарклайнами ===
+  $('pfHeight').value = activeProfile.bodyProfile.height || '';
+  $('pfAge').value = activeProfile.bodyProfile.age || '';
+  $('pfGoal').value = activeProfile.bodyProfile.goal || 'Тонус и форма';
+
+  const mg = $('pfMetricsGrid'); mg.innerHTML = '';
+  BODY_METRICS.forEach(m => {
+    const pts = getMetricSeries(activeProfile, m.key, 0);
+    const last = pts.length ? pts[pts.length - 1] : null;
+    const prev = pts.length >= 2 ? pts[pts.length - 2] : null;
+    const delta = (last && prev) ? fmtDelta(last.value - prev.value, m.unit, m.dec) : (last ? fmtShortDate(last.date) : (m.computed ? 'укажи рост' : 'нет данных'));
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pr-mcard';
+    btn.setAttribute('aria-pressed', String(pfMetric === m.key));
+    btn.innerHTML = `
+      <div class="pr-mcard-head">
+        <span>${escAttr(m.label)}</span>
+        <i class="pr-mcard-dot" style="background:${m.color}"></i>
+      </div>
+      <div class="pr-mcard-val">${last ? escAttr(fmtVal(last.value, m.dec)) : '—'}${last ? `<small>${escAttr(m.unit)}</small>` : ''}</div>
+      <div class="pr-mcard-delta">${escAttr(delta)}</div>
+      ${buildSparklineSVG(pts.slice(-12), m.color)}
+    `;
+    btn.onclick = () => {
+      pfMetric = m.key;
+      renderProfileCharts();
+      mg.querySelectorAll('.pr-mcard').forEach((el, idx) => el.setAttribute('aria-pressed', String(BODY_METRICS[idx].key === pfMetric)));
+      $('pfChartSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+    mg.appendChild(btn);
+  });
+
+  renderProfileCharts();
+
+  // === 04. Форма замеров и журнал ===
+  if (!$('pmDate').value) $('pmDate').value = todayStr();
+  renderMeasurementsLog();
+}
+
+function renderProfileCharts() {
+  const mPills = $('pfMetricPills'); mPills.innerHTML = '';
+  BODY_METRICS.forEach(m => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = m.label;
+    b.setAttribute('aria-pressed', String(pfMetric === m.key));
+    b.onclick = () => {
+      pfMetric = m.key;
+      renderProfileCharts();
+      document.querySelectorAll('#pfMetricsGrid .pr-mcard').forEach((el, idx) => el.setAttribute('aria-pressed', String(BODY_METRICS[idx].key === pfMetric)));
+    };
+    mPills.appendChild(b);
+  });
+
+  const rPills = $('pfRangePills'); rPills.innerHTML = '';
+  [[30, '30 дней'], [90, '90 дней'], [365, 'Год'], [0, 'Всё время']].forEach(([days, lbl]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = lbl;
+    b.setAttribute('aria-pressed', String(pfRangeDays === days));
+    b.onclick = () => { pfRangeDays = days; renderProfileCharts(); };
+    rPills.appendChild(b);
+  });
+
+  const meta = BODY_METRICS.find(x => x.key === pfMetric) || BODY_METRICS[0];
+  const pts = getMetricSeries(activeProfile, meta.key, pfRangeDays);
+  $('pfChartTitle').textContent = `${meta.label}${meta.unit ? ' (' + meta.unit + ')' : ''}`;
+
+  if (pts.length) {
+    const vals = pts.map(p => p.value);
+    const first = pts[0].value, last = pts[pts.length - 1].value;
+    const mn = Math.min(...vals), mx = Math.max(...vals);
+    const diff = pts.length >= 2 ? fmtDelta(last - first, meta.unit, meta.dec) : '—';
+    $('pfChartStats').innerHTML = `
+      <span>Сейчас: <b>${escAttr(fmtVal(last, meta.dec))} ${escAttr(meta.unit)}</b></span>
+      <span>Изменение: <b>${escAttr(diff)}</b></span>
+      <span>Мин / макс: <b>${escAttr(fmtVal(mn, meta.dec))} / ${escAttr(fmtVal(mx, meta.dec))}</b></span>
+      <span>Точек: <b>${pts.length}</b></span>
+    `;
+  } else {
+    $('pfChartStats').innerHTML = meta.computed
+      ? '<span>Укажи рост выше и добавь замер веса — ИМТ рассчитается автоматически.</span>'
+      : '<span>За выбранный период нет замеров этого параметра.</span>';
+  }
+
+  wireInteractiveChart($('pfMainChartWrap'), $('pfMainReadout'), pts, {
+    color: meta.color,
+    unit: meta.unit,
+    dec: meta.dec,
+    minSpan: meta.minSpan,
+    gradId: 'lg-main-metric',
+    label: meta.label,
+    emptyMsg: meta.computed
+      ? 'Для графика ИМТ нужен рост в профиле и хотя бы один замер веса.'
+      : `Пока нет замеров для «${meta.label}». Добавь первый замер ниже.`,
+    emptyReadout: '<span>После добавления замеров нажми на любую точку графика, чтобы увидеть дату и изменение.</span>'
+  });
+}
+
+function renderMeasurementsLog() {
+  const list = [...sanitizeMeasurements(activeProfile.measurements)].reverse();
+  $('pfLogCount').textContent = `${list.length} ${list.length === 1 ? 'запись' : (list.length >= 2 && list.length <= 4 ? 'записи' : 'записей')}`;
+  const mount = $('pfMeasList'); mount.innerHTML = '';
+  if (!list.length) {
+    mount.innerHTML = `<div class="pr-empty">Замеров пока нет. Внеси вес, % жира или обхваты выше — они сразу появятся на графиках.</div>`;
+    return;
+  }
+  const fields = BODY_METRICS.filter(m => !m.computed);
+  list.forEach(entry => {
+    const row = document.createElement('div');
+    row.className = 'pr-log-row';
+    const chips = fields
+      .filter(f => entry[f.key] !== null)
+      .map(f => `<span class="pr-log-chip"><span>${escAttr(f.label)}:</span><b>${escAttr(fmtVal(entry[f.key], f.dec))} ${escAttr(f.unit)}</b></span>`)
+      .join('');
+    row.innerHTML = `
+      <div class="pr-log-head">
+        <span>${escAttr(fmtDateRu(entry.date))}</span>
+        <div class="pr-log-actions">
+          <button type="button" class="wk-action-btn dark edit-m-btn" style="padding:5px 11px;font-size:12px;">Изменить</button>
+          <button type="button" class="wk-action-btn dark del-m-btn" style="padding:5px 11px;font-size:12px;border-color:#ff9eb5;color:#ff9eb5;">Удалить</button>
+        </div>
+      </div>
+      <div class="pr-log-chips">${chips || '<span class="pr-log-note">Пустой замер</span>'}</div>
+      ${entry.note ? `<div class="pr-log-note">${escAttr(entry.note)}</div>` : ''}
+    `;
+    row.querySelector('.edit-m-btn').onclick = () => {
+      pfEditingDate = entry.date;
+      $('pmDate').value = entry.date;
+      $('pmWeight').value = entry.weight !== null ? String(entry.weight) : '';
+      $('pmBodyFat').value = entry.bodyFat !== null ? String(entry.bodyFat) : '';
+      $('pmWaist').value = entry.waist !== null ? String(entry.waist) : '';
+      $('pmHips').value = entry.hips !== null ? String(entry.hips) : '';
+      $('pmChest').value = entry.chest !== null ? String(entry.chest) : '';
+      $('pmThigh').value = entry.thigh !== null ? String(entry.thigh) : '';
+      $('pmArm').value = entry.arm !== null ? String(entry.arm) : '';
+      $('pmNote').value = entry.note || '';
+      $('pmSubmitBtn').textContent = 'Обновить замер';
+      $('pfMeasHint').textContent = `Редактирование замера за ${fmtDateRu(entry.date)}. Пустое поле очистит соответствующий параметр.`;
+      $('pfMeasSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    row.querySelector('.del-m-btn').onclick = () => {
+      activeProfile.measurements = activeProfile.measurements.filter(x => x.date !== entry.date);
+      saveProfile();
+      showToast('Замер удалён');
+      renderProfilePage();
+    };
+    mount.appendChild(row);
+  });
+}
+
+// === СОБЫТИЯ СТРАНИЦЫ ПРОФИЛЯ ===
+$('pfGoLoginBtn').onclick = () => { pendingAuthPage = 'profile'; showPage('workout'); };
+$('pfGoWorkoutBtn').onclick = () => showPage('workout');
+
+$('pfBaseForm').onsubmit = ev => {
+  ev.preventDefault();
+  if (!activeProfile) return;
+  const hRaw = $('pfHeight').value.trim();
+  const aRaw = $('pfAge').value.trim();
+  const h = parseNum(hRaw);
+  const a = parseNum(aRaw);
+  if (hRaw && (h === null || h < 100 || h > 240)) {
+    showToast('Рост должен быть от 100 до 240 см');
+    return;
+  }
+  if (aRaw && (a === null || a < 10 || a > 100)) {
+    showToast('Возраст должен быть от 10 до 100 лет');
+    return;
+  }
+  activeProfile.bodyProfile = {
+    height: h !== null ? String(Math.round(h * 10) / 10) : '',
+    age: a !== null ? String(Math.round(a)) : '',
+    goal: $('pfGoal').value || 'Тонус и форма'
+  };
+  saveProfile();
+  showToast('Параметры профиля сохранены');
+  renderProfilePage();
+};
+
+$('pfMeasForm').onsubmit = ev => {
+  ev.preventDefault();
+  if (!activeProfile) return;
+  const date = $('pmDate').value || todayStr();
+  const bounds = {
+    weight: [20, 250, 'Вес'],
+    bodyFat: [3, 70, '% жира'],
+    waist: [35, 200, 'Талия'],
+    hips: [45, 220, 'Бёдра'],
+    chest: [45, 200, 'Грудь'],
+    thigh: [25, 130, 'Бедро'],
+    arm: [15, 70, 'Рука']
+  };
+  const payload = {
+    weight: parseNum($('pmWeight').value),
+    bodyFat: parseNum($('pmBodyFat').value),
+    waist: parseNum($('pmWaist').value),
+    hips: parseNum($('pmHips').value),
+    chest: parseNum($('pmChest').value),
+    thigh: parseNum($('pmThigh').value),
+    arm: parseNum($('pmArm').value),
+    note: $('pmNote').value.trim().slice(0, 140)
+  };
+  for (const [k, [lo, hi, lbl]] of Object.entries(bounds)) {
+    if (payload[k] !== null && (payload[k] < lo || payload[k] > hi)) {
+      $('pfMeasHint').textContent = `${lbl}: проверь значение (допустимо от ${lo} до ${hi}).`;
+      return;
+    }
+  }
+  const hasAny = Object.keys(payload).some(k => k !== 'note' && payload[k] !== null);
+  if (!hasAny) {
+    $('pfMeasHint').textContent = 'Заполни хотя бы один параметр (например, вес или % жира).';
+    return;
+  }
+  const idx = activeProfile.measurements.findIndex(x => x.date === date);
+  const isFullEdit = pfEditingDate === date;
+  if (idx >= 0) {
+    const prev = activeProfile.measurements[idx];
+    const next = { id: prev.id || ('m-' + date), date };
+    ['weight', 'bodyFat', 'waist', 'hips', 'chest', 'thigh', 'arm'].forEach(k => {
+      next[k] = isFullEdit ? payload[k] : (payload[k] !== null ? payload[k] : prev[k]);
+    });
+    next.note = isFullEdit ? payload.note : (payload.note || prev.note || '');
+    activeProfile.measurements[idx] = next;
+    showToast('Замер обновлён');
+  } else {
+    activeProfile.measurements.push(Object.assign({ id: 'm-' + date + '-' + Date.now(), date }, payload));
+    showToast('Замер сохранён');
+  }
+  activeProfile.measurements = sanitizeMeasurements(activeProfile.measurements);
+  saveProfile();
+  pfEditingDate = '';
+  $('pmSubmitBtn').textContent = 'Сохранить замер';
+  $('pfMeasHint').textContent = `Сохранено за ${fmtDateRu(date)}. Графики обновлены.`;
+  ['pmWeight', 'pmBodyFat', 'pmWaist', 'pmHips', 'pmChest', 'pmThigh', 'pmArm', 'pmNote'].forEach(id => { $(id).value = ''; });
+  renderProfilePage();
+};
+
+$('pfExportBtn').onclick = () => {
+  const norm = getSessionNick();
+  if (!norm || !activeProfile) return;
+  const payload = JSON.stringify({ app: 'for-girlfriend-v5', nick: norm, exportedAt: new Date().toISOString(), profile: activeProfile }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `workout-backup-${norm}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  $('pfMsg').textContent = 'Файл резервной копии скачан.';
+};
+$('pfImportInput').onchange = e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result));
+      const p = data.profile || data;
+      if (!p || typeof p !== 'object' || (!p.history && !p.sessions && !p.measurements)) throw new Error('bad format');
+      activeProfile = normalizeProfileData(p);
+      saveProfile();
+      $('pfMsg').textContent = `Копия загружена (${activeProfile.history.length} тренировок, ${activeProfile.measurements.length} замеров).`;
+      renderProfilePage();
+    } catch (err) {
+      $('pfMsg').textContent = 'Не удалось прочитать файл копии.';
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+$('pfSwitchBtn').onclick = () => {
+  setSessionNick('');
+  activeProfile = null;
+  pendingAuthPage = 'profile';
+  showPage('workout');
+  renderWorkoutPage();
+};
+$('pfDeleteBtn').onclick = () => {
+  if (!pfDelArmed) {
+    pfDelArmed = true;
+    $('pfDeleteBtn').textContent = 'Нажмите ещё раз для удаления';
+    clearTimeout(pfDelTimer);
+    pfDelTimer = setTimeout(() => { pfDelArmed = false; $('pfDeleteBtn').textContent = 'Удалить профиль с устройства'; }, 3500);
+    return;
+  }
+  clearTimeout(pfDelTimer); pfDelArmed = false;
+  const norm = getSessionNick();
+  const users = loadUsers();
+  delete users[norm];
+  saveUsers(users);
+  try { localStorage.removeItem(PROFILE_PREFIX + norm); } catch (e) {}
+  setSessionNick('');
+  activeProfile = null;
+  $('pfDeleteBtn').textContent = 'Удалить профиль с устройства';
+  showToast('Профиль удалён с устройства');
+  renderProfilePage();
+};
+
 updateAuthNavUI();
 if (location.hash === '#catalog') showPage('catalog');
 else if (location.hash === '#workout') showPage('workout');
+else if (location.hash === '#profile') showPage('profile');
 </script>
 </body>
 </html>
