@@ -195,18 +195,18 @@
   h1, h2, h3, .big {
     font-family: var(--font-display);
     font-weight: 800;
-    letter-spacing: -.035em;
-    line-height: 1.04;
+    letter-spacing: -.005em;
+    line-height: 1.08;
     overflow-wrap: break-word;
   }
   h1 {
-    font-size: clamp(34px, 5.4vw, 68px);
+    font-size: clamp(32px, 5.2vw, 66px);
     margin: 20px 0 16px;
-    letter-spacing: -.04em;
-    line-height: 1.02;
+    letter-spacing: -.012em;
+    line-height: 1.06;
   }
-  h2 { font-size: clamp(24px, 3.4vw, 44px); margin: 12px 0 14px; font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
-  h3 { font-size: clamp(19px, 2.0vw, 24px); margin: 6px 0; font-weight: 700; letter-spacing: -.02em; line-height: 1.22; }
+  h2 { font-size: clamp(23px, 3.2vw, 42px); margin: 12px 0 14px; font-weight: 700; letter-spacing: -.008em; line-height: 1.12; }
+  h3 { font-size: clamp(18.5px, 1.9vw, 23px); margin: 6px 0; font-weight: 700; letter-spacing: 0; line-height: 1.25; }
   p { max-width: 60ch; margin-top: 10px; }
 
   /* === КНОПКИ === */
@@ -1827,52 +1827,60 @@
   }
 
   /* === ТИПОГРАФИКА И ЗАЩИТА ОТ НАЛОЖЕНИЙ (GOLOS TEXT) === */
+  body { letter-spacing: .006em; }
+  p, li, summary, .hint, .pr-sec-sub, .pr-readout { letter-spacing: .008em; }
+  .hero p { letter-spacing: .004em; line-height: 1.48; }
   .brand {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 17px;
-    letter-spacing: -.03em;
+    font-size: 16.5px;
+    letter-spacing: .002em;
   }
   .ticker {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: .02em;
+    letter-spacing: .04em;
   }
   .wk-status-bar h2 {
     font-family: var(--font-ui);
     font-weight: 800;
     font-size: clamp(22px, 2.8vw, 32px);
-    letter-spacing: -.03em;
+    letter-spacing: -.005em;
     font-variant-numeric: tabular-nums;
   }
   .pr-sec-head h2 {
     font-size: clamp(23px, 3.0vw, 34px);
     font-weight: 700;
-    letter-spacing: -.03em;
+    letter-spacing: -.006em;
   }
   .day-banner h2 {
-    font-size: clamp(25px, 3.2vw, 40px);
+    font-size: clamp(24px, 3.1vw, 38px);
     font-weight: 800;
-    line-height: 1.08;
+    letter-spacing: -.008em;
+    line-height: 1.12;
   }
   .pr-chart-title {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(19px, 2.2vw, 23px);
-    letter-spacing: -.02em;
+    letter-spacing: 0;
   }
-  .pr-kpi-val, .metrics b, .day-prog b, .pr-mcard-val {
+  .metrics b, .c-box b, .pr-kpi-val, .pr-mcard-val, .day-prog b {
     font-family: var(--font-ui);
     font-variant-numeric: tabular-nums;
+    letter-spacing: -.005em;
   }
+  .cat-item h3, .ex-card h3 { letter-spacing: .002em; }
+  .page-tab, .btn, .wk-action-btn, .wk-mini-btn, .wk-swap-btn, .done-btn, .pills button {
+    font-family: var(--font-ui);
+    letter-spacing: .008em;
+  }
+  .pk-info small { letter-spacing: .01em; }
   #pfHeroTitle { word-break: break-word; }
   .chart b.bar-cnt { display: none; }
   .ex-top { flex-wrap: wrap; row-gap: 6px; }
   .ex-card h3 { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.24; }
   .pk-info b { font-size: 13px; line-height: 1.25; }
-  .page-tab, .btn, .wk-action-btn, .wk-mini-btn, .wk-swap-btn, .done-btn {
-    font-family: var(--font-ui);
-  }
   /* Защита Hero на десктопе: текст всегда слева от стикера без наложений */
   @media (min-width: 921px) {
     #page-plan .hero > :not(svg) {
