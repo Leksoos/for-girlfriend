@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#181018">
 <title>For girlfriend</title>
-<meta name="theme-color" content="#ff7db5">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="For girlfriend">
@@ -1960,6 +1961,144 @@
     .cat-top, .cat-card-top { flex-wrap: wrap; gap: 4px; }
   }
 
+
+  /* === FULLSCREEN iOS SAFE-AREA И ПЛАШКИ PWA === */
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  #progress {
+    inset: env(safe-area-inset-top) 0 auto 0;
+  }
+  nav {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  .wk-toast {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 142;
+  }
+  #lightbox, #pickerModal, #profileModal {
+    padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  details.foot {
+    padding-bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  }
+  .pwa-ver-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #3f2b3b;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  #updBanner, #iosHint {
+    position: fixed;
+    left: 50%;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    width: min(460px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    background: var(--dark);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s cubic-bezier(.16, 1, .3, 1), transform .22s cubic-bezier(.16, 1, .3, 1);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+  #updBanner {
+    z-index: 138;
+    border: 1.5px solid var(--mint);
+    justify-content: space-between;
+  }
+  #iosHint {
+    z-index: 136;
+    border: 1.5px solid var(--pink);
+    align-items: flex-start;
+  }
+  #updBanner.open, #iosHint.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .pwa-bar-text {
+    min-width: 0;
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.38;
+  }
+  .pwa-bar-text b {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .pwa-bar-text span {
+    color: var(--muted);
+  }
+  .pwa-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pwa-btn-mint {
+    padding: 8px 14px;
+    border-radius: 50px;
+    background: var(--mint);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    border: 1.5px solid var(--ink);
+    white-space: nowrap;
+  }
+  .pwa-btn-mint:disabled { opacity: .7; cursor: wait; }
+  .pwa-btn-ghost {
+    padding: 7px 11px;
+    border-radius: 50px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid #4c3648;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pwa-icon-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    border: 1px solid #4c3648;
+    background: var(--bg);
+    font-size: 16px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .pwa-share-ico {
+    display: inline-block;
+    vertical-align: -2px;
+    width: 14px;
+    height: 14px;
+    margin: 0 4px 0 3px;
+  }
+  @media (max-width: 380px) {
+    #iosHint { flex-direction: column; gap: 10px; }
+    #iosHint .pwa-bar-actions { width: 100%; justify-content: flex-end; }
+  }
+
 </style>
 </head>
 <body>
@@ -2448,6 +2587,10 @@
           <button type="button" class="wk-action-btn dark" id="pfDeleteBtn" style="border-color:#ff9eb5;color:#ff9eb5;">Удалить профиль с устройства</button>
         </div>
         <div id="pfMsg" class="auth-note" style="color:var(--mint);"></div>
+        <div class="pwa-ver-row">
+          <span id="pfVerLabel">Версия приложения: —</span>
+          <button type="button" class="wk-action-btn dark" id="pfCheckUpdBtn" style="padding:7px 13px;font-size:12px;">Проверить обновление</button>
+        </div>
       </section>
     </div>
   </div>
@@ -2521,6 +2664,30 @@
       <button type="button" class="wk-action-btn dark" id="prDeleteBtn" style="border-color:#ff9eb5;color:#ff9eb5;">Удалить профиль с устройства</button>
     </div>
     <div id="prMsg" class="auth-note" style="color:var(--mint);"></div>
+  </div>
+</div>
+
+
+<!-- ПЛАШКА ОБНОВЛЕНИЯ PWA -->
+<div id="updBanner" role="status" aria-live="polite">
+  <div class="pwa-bar-text">
+    <b>Доступна новая версия</b>
+    <span>Тренировки, веса и профиль сохранятся.</span>
+  </div>
+  <div class="pwa-bar-actions">
+    <button type="button" id="updApplyBtn" class="pwa-btn-mint">Обновить</button>
+    <button type="button" id="updDismissBtn" class="pwa-icon-close" aria-label="Скрыть уведомление">×</button>
+  </div>
+</div>
+
+<!-- ПОДСКАЗКА УСТАНОВКИ НА ЭКРАН «ДОМОЙ» (ТОЛЬКО iOS SAFARI ВНЕ STANDALONE) -->
+<div id="iosHint" role="dialog" aria-label="Установка на экран Домой">
+  <div class="pwa-bar-text">
+    <b>Открывай на весь экран</b>
+    <span>В Safari нажми «Поделиться»<svg class="pwa-share-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>и выбери «На экран «Домой»». Если профиль уже создан в браузере, сначала сохрани JSON-копию в разделе «Профиль».</span>
+  </div>
+  <div class="pwa-bar-actions">
+    <button type="button" id="iosHintOkBtn" class="pwa-btn-ghost">Понятно</button>
   </div>
 </div>
 
@@ -4259,6 +4426,7 @@ $('authForm').onsubmit = async ev => {
       // Если есть старые отметки из общего плана и профиль пуст — аккуратно предложим? Просто держим чистый профиль
       $('authPass').value = '';
       showToast(`Привет, ${rawNick}! Профиль создан`);
+      if (typeof requestPersistentStorage === 'function') requestPersistentStorage();
       if (pendingAuthPage === 'profile') { pendingAuthPage = ''; showPage('profile'); }
       else renderWorkoutPage();
     } else {
@@ -4276,6 +4444,7 @@ $('authForm').onsubmit = async ev => {
       activeProfile = loadProfile(norm);
       $('authPass').value = '';
       showToast(`С возвращением, ${u.display}!`);
+      if (typeof requestPersistentStorage === 'function') requestPersistentStorage();
       if (pendingAuthPage === 'profile') { pendingAuthPage = ''; showPage('profile'); }
       else renderWorkoutPage();
     }
@@ -5228,10 +5397,170 @@ $('pfDeleteBtn').onclick = () => {
   renderProfilePage();
 };
 
+
+// === PWA: SERVICE WORKER, АВТООБНОВЛЕНИЯ И ПОДСКАЗКА ДЛЯ iOS ===
+const APP_VERSION = '2026.12.30-1';
+const IOS_HINT_KEY = 'fg_ios_hint_dismissed';
+let swReg = null;
+let waitingWorker = null;
+let userRequestedUpdate = false;
+let updRefreshing = false;
+let updDismissedSession = false;
+let lastUpdCheckAt = 0;
+
+function isHttpContext() {
+  return location.protocol === 'https:' || location.protocol === 'http:';
+}
+function isStandaloneMode() {
+  return Boolean(window.navigator.standalone) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+function isIOSBrowser() {
+  const ua = navigator.userAgent || '';
+  return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function showUpdateBanner(worker) {
+  waitingWorker = worker || waitingWorker;
+  if (updDismissedSession) return;
+  $('iosHint').classList.remove('open');
+  $('updBanner').classList.add('open');
+}
+function maybeShowIosHint() {
+  if (!isHttpContext() || isStandaloneMode() || !isIOSBrowser()) return;
+  if ($('updBanner').classList.contains('open')) return;
+  try {
+    if (localStorage.getItem(IOS_HINT_KEY) === '1') return;
+  } catch (e) {}
+  $('iosHint').classList.add('open');
+}
+function applyPendingUpdate() {
+  const btn = $('updApplyBtn');
+  btn.disabled = true;
+  btn.textContent = 'Обновляем…';
+  userRequestedUpdate = true;
+  if (waitingWorker) {
+    waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    // Фолбэк на случай, если controllerchange не сработает в редкой версии WebKit
+    setTimeout(() => {
+      if (!updRefreshing) {
+        updRefreshing = true;
+        location.reload();
+      }
+    }, 4000);
+  } else {
+    updRefreshing = true;
+    location.reload();
+  }
+}
+async function checkForAppUpdate(manual = false) {
+  const verEl = $('pfVerLabel');
+  if (verEl) verEl.textContent = `Версия приложения: ${APP_VERSION}`;
+  if (!isHttpContext()) {
+    if (manual) showToast('Офлайн-файл — автообновление доступно по HTTPS-ссылке');
+    return;
+  }
+  const now = Date.now();
+  if (!manual && now - lastUpdCheckAt < 120000) return;
+  lastUpdCheckAt = now;
+  const msgEl = $('pfMsg');
+  if (manual && msgEl) msgEl.textContent = 'Проверяем обновления…';
+  try {
+    const res = await fetch(`./version.json?t=${now}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const meta = await res.json();
+    const remoteVer = meta && meta.version ? String(meta.version) : '';
+    if (swReg) {
+      await swReg.update();
+      if (swReg.waiting && navigator.serviceWorker.controller) {
+        updDismissedSession = false;
+        showUpdateBanner(swReg.waiting);
+        if (manual && msgEl) msgEl.textContent = 'Найдена новая версия — нажми «Обновить» внизу.';
+        return;
+      }
+    }
+    if (remoteVer && remoteVer !== APP_VERSION) {
+      // Если SW ещё скачивается, даём ему завершиться; если SW отсутствует — сразу предлагаем перезагрузку
+      if (!swReg || !('serviceWorker' in navigator)) {
+        updDismissedSession = false;
+        showUpdateBanner(null);
+      } else {
+        setTimeout(() => {
+          if (swReg && swReg.waiting) {
+            updDismissedSession = false;
+            showUpdateBanner(swReg.waiting);
+          } else if (!swReg.installing) {
+            updDismissedSession = false;
+            showUpdateBanner(null);
+          }
+        }, 1200);
+      }
+      if (manual && msgEl) msgEl.textContent = `Доступна версия ${remoteVer} — идёт загрузка…`;
+    } else if (manual && msgEl) {
+      msgEl.textContent = `У тебя последняя версия (${APP_VERSION}).`;
+    }
+  } catch (e) {
+    if (manual && msgEl) msgEl.textContent = 'Нет сети — не удалось проверить обновление.';
+  }
+}
+function requestPersistentStorage() {
+  try {
+    if (navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(() => {});
+    }
+  } catch (e) {}
+}
+function initPWA() {
+  const verEl = $('pfVerLabel');
+  if (verEl) verEl.textContent = `Версия приложения: ${APP_VERSION}`;
+  const checkBtn = $('pfCheckUpdBtn');
+  if (checkBtn) checkBtn.onclick = () => checkForAppUpdate(true);
+  $('updApplyBtn').onclick = applyPendingUpdate;
+  $('updDismissBtn').onclick = () => {
+    updDismissedSession = true;
+    $('updBanner').classList.remove('open');
+  };
+  $('iosHintOkBtn').onclick = () => {
+    $('iosHint').classList.remove('open');
+    try { localStorage.setItem(IOS_HINT_KEY, '1'); } catch (e) {}
+  };
+  if (!isHttpContext()) return;
+  if (getSessionNick()) requestPersistentStorage();
+  setTimeout(maybeShowIosHint, 1800);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (userRequestedUpdate && !updRefreshing) {
+        updRefreshing = true;
+        location.reload();
+      }
+    });
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(reg => {
+      swReg = reg;
+      if (reg.waiting && navigator.serviceWorker.controller) {
+        showUpdateBanner(reg.waiting);
+      }
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            showUpdateBanner(nw);
+          }
+        });
+      });
+      checkForAppUpdate(false);
+    }).catch(() => {});
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkForAppUpdate(false);
+  });
+  window.addEventListener('online', () => checkForAppUpdate(false));
+}
+
 updateAuthNavUI();
 if (location.hash === '#catalog') showPage('catalog');
 else if (location.hash === '#workout') showPage('workout');
 else if (location.hash === '#profile') showPage('profile');
+initPWA();
 </script>
 </body>
 </html>
