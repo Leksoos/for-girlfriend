@@ -2993,11 +2993,290 @@ document.querySelectorAll('[data-page], [data-go-page]').forEach(b => {
   b.onclick = () => showPage(b.dataset.page || b.dataset.goPage);
 });
 
-// === СОХРАНЕНИЕ ПРОГРЕССА ===
+// === НАДЁЖНОЕ ЛОКАЛЬНОЕ ХРАНИЛИЩЕ: INDEXEDDB + LOCALSTORAGE ===
 const DONE_KEY = 'sila_forma_v3_done';
-let doneMap = {};
-try { doneMap = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) {}
-function saveDone() { try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {} }
+const DONE_PREFIX = 'sila_forma_v4_done_';
+const DONE_MIGRATED_KEY = 'fg_done_migrated_v10';
+const USERS_KEY = 'sila_forma_v4_users';
+const SESSION_KEY = 'sila_forma_v4_session';
+const PROFILE_PREFIX = 'sila_forma_v4_profile_';
+
+const FG_DB_NAME = 'for_girlfriend_db';
+const FG_DB_VER = 1;
+let fgDbPromise = null;
+let fgDbStatus = 'localStorage (подключение IndexedDB…)';
+let lastStorageWarnAt = 0;
+
+function notifyStorageError(detail) {
+  const now = Date.now();
+  if (now - lastStorageWarnAt < 12000) return;
+  lastStorageWarnAt = now;
+  const msg = 'Не удалось сохранить данные в браузере — проверь память устройства или выйди из приватного режима.';
+  if (typeof showToast === 'function' && document.getElementById('wkToast')) {
+    showToast(msg);
+  }
+  console.warn('[storage]', msg, detail || '');
+}
+function safeLsGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function safeLsSet(key, val) {
+  try {
+    localStorage.setItem(key, val);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function safeLsRemove(key) {
+  try {
+    localStorage.removeItem(key);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function updateDbStatusUI() {
+  const el = document.getElementById('pfVerLabel');
+  if (!el || typeof APP_VERSION === 'undefined') return;
+  el.textContent = `Версия ${APP_VERSION} · ${fgDbStatus}`;
+}
+
+function openFgDb() {
+  if (fgDbPromise) return fgDbPromise;
+  fgDbPromise = new Promise(resolve => {
+    if (typeof indexedDB === 'undefined' || !indexedDB) {
+      fgDbStatus = 'только localStorage (IndexedDB недоступен)';
+      updateDbStatusUI();
+      resolve(null);
+      return;
+    }
+    try {
+      const req = indexedDB.open(FG_DB_NAME, FG_DB_VER);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+        if (!db.objectStoreNames.contains('profiles')) db.createObjectStore('profiles');
+      };
+      req.onsuccess = () => {
+        fgDbStatus = 'IndexedDB + localStorage';
+        updateDbStatusUI();
+        resolve(req.result);
+      };
+      req.onerror = () => {
+        fgDbStatus = 'только localStorage (IndexedDB недоступен)';
+        updateDbStatusUI();
+        resolve(null);
+      };
+      req.onblocked = () => {
+        fgDbStatus = 'только localStorage (IndexedDB занят)';
+        updateDbStatusUI();
+        resolve(null);
+      };
+    } catch (e) {
+      fgDbStatus = 'только localStorage (IndexedDB недоступен)';
+      updateDbStatusUI();
+      resolve(null);
+    }
+  });
+  return fgDbPromise;
+}
+
+function idbPut(storeName, key, val) {
+  return openFgDb().then(db => {
+    if (!db) return false;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+        tx.onabort = () => resolve(false);
+      } catch (e) {
+        resolve(false);
+      }
+    });
+  });
+}
+function idbDelete(storeName, key) {
+  return openFgDb().then(db => {
+    if (!db) return false;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).delete(key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+        tx.onabort = () => resolve(false);
+      } catch (e) {
+        resolve(false);
+      }
+    });
+  });
+}
+function idbGetAll(storeName) {
+  return openFgDb().then(db => {
+    if (!db) return null;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(storeName, 'readonly');
+        const store = tx.objectStore(storeName);
+        const out = {};
+        const req = store.openCursor();
+        req.onsuccess = () => {
+          const cur = req.result;
+          if (cur) { out[cur.key] = cur.value; cur.continue(); }
+          else resolve(out);
+        };
+        req.onerror = () => resolve(null);
+      } catch (e) {
+        resolve(null);
+      }
+    });
+  });
+}
+
+function writeDual(lsKey, lsStr, storeName, idbKey, idbVal) {
+  const lsOk = safeLsSet(lsKey, lsStr);
+  idbPut(storeName, idbKey, idbVal).then(idbOk => {
+    if (!lsOk && !idbOk) notifyStorageError(lsKey);
+  });
+}
+function removeDual(lsKey, storeName, idbKey) {
+  safeLsRemove(lsKey);
+  idbDelete(storeName, idbKey);
+}
+
+// === ОТМЕТКИ ПЛАНА 4 ДНЯ (РАЗДЕЛЬНО ДЛЯ КАЖДОГО ПРОФИЛЯ) ===
+function activeDoneKey() {
+  const norm = safeLsGet(SESSION_KEY) || '';
+  return norm ? DONE_PREFIX + norm : DONE_KEY;
+}
+function loadDoneMap() {
+  const key = activeDoneKey();
+  try {
+    const raw = safeLsGet(key);
+    if (raw !== null) return JSON.parse(raw) || {};
+  } catch (e) {}
+  return {};
+}
+// Однократная миграция старых общих отметок v3 -> личный ключ текущего залогиненного пользователя
+(function migrateLegacyDoneOnce() {
+  const norm = safeLsGet(SESSION_KEY) || '';
+  if (!norm || safeLsGet(DONE_MIGRATED_KEY) === '1') return;
+  const legacy = safeLsGet(DONE_KEY);
+  if (legacy && safeLsGet(DONE_PREFIX + norm) === null) {
+    safeLsSet(DONE_PREFIX + norm, legacy);
+  }
+  safeLsSet(DONE_MIGRATED_KEY, '1');
+})();
+
+let doneMap = loadDoneMap();
+function saveDone() {
+  const key = activeDoneKey();
+  const copy = Object.assign({}, doneMap);
+  writeDual(key, JSON.stringify(copy), 'kv', key, copy);
+}
+function refreshPlanChecks() {
+  doneMap = loadDoneMap();
+  if (typeof renderStats === 'function') renderStats();
+  if (typeof renderDays === 'function') renderDays();
+}
+
+// Двусторонняя синхронизация: миграция localStorage -> IndexedDB и восстановление при очистке localStorage
+async function syncStorageWithIDB() {
+  const db = await openFgDb();
+  if (!db) return;
+  const kv = (await idbGetAll('kv')) || {};
+  const profs = (await idbGetAll('profiles')) || {};
+  let restoredAny = false;
+
+  // 1. Пользователи (объединяем без потери; удалённые профили удаляются из обоих хранилищ)
+  let lsUsers = {};
+  try { lsUsers = JSON.parse(safeLsGet(USERS_KEY) || '{}') || {}; } catch (e) { lsUsers = {}; }
+  const idbUsers = (kv[USERS_KEY] && typeof kv[USERS_KEY] === 'object') ? kv[USERS_KEY] : null;
+  if (Object.keys(lsUsers).length > 0 && !idbUsers) {
+    await idbPut('kv', USERS_KEY, lsUsers);
+  } else if (idbUsers && Object.keys(lsUsers).length === 0 && Object.keys(idbUsers).length > 0) {
+    safeLsSet(USERS_KEY, JSON.stringify(idbUsers));
+    restoredAny = true;
+  } else if (idbUsers && Object.keys(idbUsers).length > 0) {
+    let merged = false;
+    Object.keys(idbUsers).forEach(k => {
+      if (!lsUsers[k]) { lsUsers[k] = idbUsers[k]; merged = true; }
+    });
+    if (merged) {
+      safeLsSet(USERS_KEY, JSON.stringify(lsUsers));
+      restoredAny = true;
+    }
+    await idbPut('kv', USERS_KEY, lsUsers);
+  }
+
+  // 2. Активная сессия
+  const lsSess = safeLsGet(SESSION_KEY) || '';
+  if (lsSess && kv[SESSION_KEY] === undefined) {
+    await idbPut('kv', SESSION_KEY, lsSess);
+  } else if (!lsSess && kv[SESSION_KEY]) {
+    safeLsSet(SESSION_KEY, String(kv[SESSION_KEY]));
+    restoredAny = true;
+  }
+
+  // 3. Подсказка iOS
+  const lsHint = safeLsGet('fg_ios_hint_dismissed');
+  if (lsHint === '1' && kv['fg_ios_hint_dismissed'] !== '1') {
+    await idbPut('kv', 'fg_ios_hint_dismissed', '1');
+  } else if (lsHint === null && kv['fg_ios_hint_dismissed'] === '1') {
+    safeLsSet('fg_ios_hint_dismissed', '1');
+  }
+
+  // 4. Профили: localStorage -> IndexedDB и восстановление IndexedDB -> localStorage
+  const lsProfNicks = new Set();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PROFILE_PREFIX)) {
+        const n = k.slice(PROFILE_PREFIX.length);
+        lsProfNicks.add(n);
+        if (!profs[n]) {
+          try {
+            const pObj = JSON.parse(safeLsGet(k) || 'null');
+            if (pObj && typeof pObj === 'object') await idbPut('profiles', n, pObj);
+          } catch (e) {}
+        }
+      }
+      if (k && (k === DONE_KEY || k.startsWith(DONE_PREFIX)) && !kv[k]) {
+        try {
+          const dObj = JSON.parse(safeLsGet(k) || '{}');
+          if (dObj && typeof dObj === 'object') await idbPut('kv', k, dObj);
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+
+  Object.keys(profs).forEach(n => {
+    if (!lsProfNicks.has(n) && profs[n] && typeof profs[n] === 'object') {
+      safeLsSet(PROFILE_PREFIX + n, JSON.stringify(profs[n]));
+      restoredAny = true;
+    }
+  });
+  Object.keys(kv).forEach(k => {
+    if ((k === DONE_KEY || k.startsWith(DONE_PREFIX)) && safeLsGet(k) === null && kv[k] && typeof kv[k] === 'object') {
+      safeLsSet(k, JSON.stringify(kv[k]));
+      restoredAny = true;
+    }
+  });
+
+  if (restoredAny) {
+    refreshPlanChecks();
+    if (typeof getSessionNick === 'function' && getSessionNick() && typeof loadProfile === 'function') {
+      activeProfile = loadProfile(getSessionNick());
+    }
+    if (typeof updateAuthNavUI === 'function') updateAuthNavUI();
+    if ($('page-workout') && $('page-workout').classList.contains('active') && typeof renderWorkoutPage === 'function') renderWorkoutPage();
+    if ($('page-profile') && $('page-profile').classList.contains('active') && typeof renderProfilePage === 'function') renderProfilePage();
+  }
+}
 
 // === СВОДКА И ДИАГРАММА ===
 let statFilter = 'all';
@@ -3636,27 +3915,21 @@ const CUSTOM_CAT_SLOTS = {
 };
 
 // === ЛОКАЛЬНАЯ АВТОРИЗАЦИЯ (НИК + ПАРОЛЬ, PBKDF2-SHA256) ===
-const USERS_KEY = 'sila_forma_v4_users';
-const SESSION_KEY = 'sila_forma_v4_session';
-const PROFILE_PREFIX = 'sila_forma_v4_profile_';
-
 function normNick(n) {
   return String(n || '').trim().toLowerCase();
 }
 function loadUsers() {
-  try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}') || {}; } catch (e) { return {}; }
+  try { return JSON.parse(safeLsGet(USERS_KEY) || '{}') || {}; } catch (e) { return {}; }
 }
 function saveUsers(u) {
-  try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch (e) {}
+  writeDual(USERS_KEY, JSON.stringify(u), 'kv', USERS_KEY, u);
 }
 function getSessionNick() {
-  try { return localStorage.getItem(SESSION_KEY) || ''; } catch (e) { return ''; }
+  return safeLsGet(SESSION_KEY) || '';
 }
 function setSessionNick(nick) {
-  try {
-    if (nick) localStorage.setItem(SESSION_KEY, nick);
-    else localStorage.removeItem(SESSION_KEY);
-  } catch (e) {}
+  if (nick) writeDual(SESSION_KEY, nick, 'kv', SESSION_KEY, nick);
+  else writeDual(SESSION_KEY, '', 'kv', SESSION_KEY, '');
 }
 function randomSaltHex() {
   const arr = new Uint8Array(16);
@@ -3776,7 +4049,8 @@ function loadProfile(norm) {
 function saveProfile() {
   const norm = getSessionNick();
   if (!norm || !activeProfile) return;
-  try { localStorage.setItem(PROFILE_PREFIX + norm, JSON.stringify(activeProfile)); } catch (e) {}
+  const copy = normalizeProfileData(activeProfile);
+  writeDual(PROFILE_PREFIX + norm, JSON.stringify(copy), 'profiles', norm, copy);
 }
 
 // === УТИЛИТЫ ДАТ ===
@@ -4056,6 +4330,7 @@ function renderWorkoutPage() {
   $('wkLogoutBtn').onclick = () => {
     setSessionNick('');
     activeProfile = null;
+    refreshPlanChecks();
     showToast('Вышли из профиля');
     renderWorkoutPage();
   };
@@ -4423,7 +4698,7 @@ $('authForm').onsubmit = async ev => {
       saveUsers(users);
       setSessionNick(norm);
       activeProfile = loadProfile(norm);
-      // Если есть старые отметки из общего плана и профиль пуст — аккуратно предложим? Просто держим чистый профиль
+      refreshPlanChecks();
       $('authPass').value = '';
       showToast(`Привет, ${rawNick}! Профиль создан`);
       if (typeof requestPersistentStorage === 'function') requestPersistentStorage();
@@ -4442,6 +4717,7 @@ $('authForm').onsubmit = async ev => {
       }
       setSessionNick(norm);
       activeProfile = loadProfile(norm);
+      refreshPlanChecks();
       $('authPass').value = '';
       showToast(`С возвращением, ${u.display}!`);
       if (typeof requestPersistentStorage === 'function') requestPersistentStorage();
@@ -4670,7 +4946,7 @@ $('prDeleteBtn').onclick = () => {
   const users = loadUsers();
   delete users[norm];
   saveUsers(users);
-  try { localStorage.removeItem(PROFILE_PREFIX + norm); } catch (e) {}
+  removeDual(PROFILE_PREFIX + norm, 'profiles', norm); removeDual(DONE_PREFIX + norm, 'kv', DONE_PREFIX + norm);
   setSessionNick('');
   activeProfile = null;
   $('prDeleteBtn').textContent = 'Удалить профиль с устройства';
@@ -5020,6 +5296,7 @@ function renderProfilePage() {
   $('pfTopLogoutBtn').onclick = () => {
     setSessionNick('');
     activeProfile = null;
+    refreshPlanChecks();
     showToast('Вышли из профиля');
     renderProfilePage();
   };
@@ -5340,7 +5617,7 @@ $('pfMeasForm').onsubmit = ev => {
 $('pfExportBtn').onclick = () => {
   const norm = getSessionNick();
   if (!norm || !activeProfile) return;
-  const payload = JSON.stringify({ app: 'for-girlfriend-v5', nick: norm, exportedAt: new Date().toISOString(), profile: activeProfile }, null, 2);
+  const payload = JSON.stringify({ app: 'for-girlfriend-v10', nick: norm, exportedAt: new Date().toISOString(), profile: activeProfile, planDone: doneMap }, null, 2);
   const blob = new Blob([payload], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -5360,6 +5637,11 @@ $('pfImportInput').onchange = e => {
       if (!p || typeof p !== 'object' || (!p.history && !p.sessions && !p.measurements)) throw new Error('bad format');
       activeProfile = normalizeProfileData(p);
       saveProfile();
+      if (data.planDone && typeof data.planDone === 'object') {
+        doneMap = Object.assign({}, data.planDone);
+        saveDone();
+        refreshPlanChecks();
+      }
       $('pfMsg').textContent = `Копия загружена (${activeProfile.history.length} тренировок, ${activeProfile.measurements.length} замеров).`;
       renderProfilePage();
     } catch (err) {
@@ -5372,6 +5654,7 @@ $('pfImportInput').onchange = e => {
 $('pfSwitchBtn').onclick = () => {
   setSessionNick('');
   activeProfile = null;
+  refreshPlanChecks();
   pendingAuthPage = 'profile';
   showPage('workout');
   renderWorkoutPage();
@@ -5389,9 +5672,11 @@ $('pfDeleteBtn').onclick = () => {
   const users = loadUsers();
   delete users[norm];
   saveUsers(users);
-  try { localStorage.removeItem(PROFILE_PREFIX + norm); } catch (e) {}
+  removeDual(PROFILE_PREFIX + norm, 'profiles', norm);
+  removeDual(DONE_PREFIX + norm, 'kv', DONE_PREFIX + norm);
   setSessionNick('');
   activeProfile = null;
+  refreshPlanChecks();
   $('pfDeleteBtn').textContent = 'Удалить профиль с устройства';
   showToast('Профиль удалён с устройства');
   renderProfilePage();
@@ -5399,7 +5684,7 @@ $('pfDeleteBtn').onclick = () => {
 
 
 // === PWA: SERVICE WORKER, АВТООБНОВЛЕНИЯ И ПОДСКАЗКА ДЛЯ iOS ===
-const APP_VERSION = '2026.12.30-1';
+const APP_VERSION = '2026.12.30-2';
 const IOS_HINT_KEY = 'fg_ios_hint_dismissed';
 let swReg = null;
 let waitingWorker = null;
@@ -5453,7 +5738,7 @@ function applyPendingUpdate() {
 }
 async function checkForAppUpdate(manual = false) {
   const verEl = $('pfVerLabel');
-  if (verEl) verEl.textContent = `Версия приложения: ${APP_VERSION}`;
+  updateDbStatusUI();
   if (!isHttpContext()) {
     if (manual) showToast('Офлайн-файл — автообновление доступно по HTTPS-ссылке');
     return;
@@ -5510,7 +5795,7 @@ function requestPersistentStorage() {
 }
 function initPWA() {
   const verEl = $('pfVerLabel');
-  if (verEl) verEl.textContent = `Версия приложения: ${APP_VERSION}`;
+  updateDbStatusUI();
   const checkBtn = $('pfCheckUpdBtn');
   if (checkBtn) checkBtn.onclick = () => checkForAppUpdate(true);
   $('updApplyBtn').onclick = applyPendingUpdate;
@@ -5520,7 +5805,7 @@ function initPWA() {
   };
   $('iosHintOkBtn').onclick = () => {
     $('iosHint').classList.remove('open');
-    try { localStorage.setItem(IOS_HINT_KEY, '1'); } catch (e) {}
+    writeDual(IOS_HINT_KEY, '1', 'kv', IOS_HINT_KEY, '1');
   };
   if (!isHttpContext()) return;
   if (getSessionNick()) requestPersistentStorage();
@@ -5561,6 +5846,7 @@ if (location.hash === '#catalog') showPage('catalog');
 else if (location.hash === '#workout') showPage('workout');
 else if (location.hash === '#profile') showPage('profile');
 initPWA();
+syncStorageWithIDB();
 </script>
 </body>
 </html>

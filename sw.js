@@ -1,5 +1,5 @@
 /* Service Worker для For girlfriend (PWA A1) */
-const APP_VERSION = '2026.12.30-1';
+const APP_VERSION = '2026.12.30-2';
 const CACHE_NAME = `fg-cache-${APP_VERSION}`;
 const PRECACHE_RELOAD = ['./', './manifest.json'];
 const PRECACHE_ASSETS = ['./apple-touch-icon.png', './icon-192.png', './icon-512.png'];
